@@ -1,4 +1,5 @@
 :root {
+  color-scheme: light;
   --bg: #faf9f6;
   --surface: #ffffff;
   --rule: #e6e2d9;
@@ -13,17 +14,18 @@
 }
 
 [data-theme="dark"] {
+  color-scheme: dark;
   --bg: #111317;
   --surface: #171a21;
-  --rule: #262b35;
-  --ink: #e7e5e4;
-  --ink-2: #a8a29e;
-  --ink-3: #78716c;
-  --link: #8fb4e8;
-  --link-hover: #b8d1f5;
+  --rule: #252a34;
+  --ink: #e6e4de;
+  --ink-2: #9ca3af;
+  --ink-3: #6b7280;
+  --link: #7ea8e8;
+  --link-hover: #adc9f5;
 }
 
-* { box-sizing: border-box; }
+* { box-sizing: border-box; scrollbar-width: thin; scrollbar-color: var(--rule) transparent; }
 html { scroll-behavior: smooth; }
 body {
   margin: 0;
@@ -120,13 +122,17 @@ a:hover {
   margin-bottom: 44px;
 }
 
+.intro-body {
+  padding-top: 8px;
+}
+
 .intro h1 {
   font-family: var(--font-serif);
   font-size: 32px;
   font-weight: 600;
   line-height: 1.2;
   letter-spacing: -0.015em;
-  margin: 0 0 6px;
+  margin: 0 0 14px;
 }
 
 .name-sub {
@@ -136,17 +142,26 @@ a:hover {
   margin-left: 8px;
 }
 
-.affiliation {
-  font-size: 15px;
-  color: var(--ink-2);
-  margin: 0 0 18px;
-}
-
 .bio p {
-  margin: 0 0 12px;
-  color: var(--ink);
+  margin: 0 0 10px;
+  color: var(--ink-2);
 }
 .bio p:last-child { margin-bottom: 0; }
+
+.empty-note {
+  margin: 0;
+  font-size: 14.2px;
+  color: var(--ink-3);
+}
+
+@keyframes rowFlash {
+  0% { background: color-mix(in srgb, var(--link) 18%, transparent); }
+  100% { background: transparent; }
+}
+.contact-list dd.flash {
+  border-radius: 4px;
+  animation: rowFlash 1.4s ease;
+}
 
 .inline-links {
   margin-top: 18px;

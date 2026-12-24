@@ -12,12 +12,10 @@
     "degreeEn": "B.Eng. in Software Engineering",
     "degreeZh": "软件工程（本科）",
     "bioEn": [
-      "I am an undergraduate student in Software Engineering at the School of Software, Nanchang University.",
-      "I am currently building my foundations in computer science mathematics, algorithms, and machine learning—working through classic courses and textbooks while keeping structured study notes and from-scratch practice implementations in public."
+      "Notes and code on mathematics, algorithms, and machine learning."
     ],
     "bioZh": [
-      "南昌大学软件学院软件工程专业在读本科生。",
-      "目前处于打基础、系统构建计算机数学、算法与机器学习知识体系的阶段。习惯沿着经典课程与原著整理学习笔记，并配合从零编写代码与小工具来检验理解。"
+      "数学、算法与机器学习的笔记与代码。"
     ],
     "contacts": {
       "emailPrimary": "frederigjwilkinsegv104@gmail.com",
@@ -49,14 +47,14 @@
       "subTitle": "Discrete Math",
       "metricShort": "25 Lectures · 77 Ex.",
       "accent": "#1b3b6f",
-      "titleEn": "MIT 6.042J Discrete Mathematics Notes",
-      "titleZh": "MIT 6.042J 离散数学学习讲义",
+      "titleEn": "MIT 6.042J Discrete Mathematics",
+      "titleZh": "MIT 6.042J 离散数学",
       "repo": "https://github.com/Yuze-Li2026/discrete-mathematics",
       "live": "https://yuze-li2026.github.io/discrete-mathematics/",
       "liveLabelEn": "Reader",
       "liveLabelZh": "在线阅读",
-      "summaryEn": "25 self-study Chinese lectures following MIT 6.042J (Fall 2010) on proofs, number theory, graph theory, recurrences, counting, and discrete probability, with 77 exercises and Python verifiers.",
-      "summaryZh": "跟随 MIT 6.042J（Fall 2010）整理的 25 讲中文笔记，覆盖证明、数论、图论、递推计数与离散概率，附 77 道练习解答、速查表与 Python 数值校验。"
+      "summaryEn": "25 lectures, 77 exercises, cheatsheet, and Python verifiers.",
+      "summaryZh": "25 讲笔记、77 道习题、速查表与 Python 校验。"
     },
     {
       "id": "linear-algebra-map",
@@ -68,14 +66,14 @@
       "subTitle": "Linear Algebra",
       "metricShort": "30 Concepts · 66 Edges",
       "accent": "#1b3b6f",
-      "titleEn": "MIT 18.06 Linear Algebra Knowledge Graph",
-      "titleZh": "MIT 18.06 线性代数知识图谱",
+      "titleEn": "MIT 18.06 Linear Algebra",
+      "titleZh": "MIT 18.06 线性代数",
       "repo": "https://github.com/Yuze-Li2026/linear-algebra-map",
       "live": "https://yuze-li2026.github.io/linear-algebra-map/",
-      "liveLabelEn": "DAG",
-      "liveLabelZh": "依赖图谱",
-      "summaryEn": "30 concept notes for Gilbert Strang's MIT 18.06 organized as a verified 66-edge prerequisite DAG with an interactive graph reader, Obsidian vault, and 35 OCW video links.",
-      "summaryZh": "基于 Gilbert Strang MIT 18.06 梳理的 30 篇概念笔记与 66 条前后置依赖有向图，支持网页交互查看、Obsidian 本地双链与 35 讲视频索引。"
+      "liveLabelEn": "Reader & DAG",
+      "liveLabelZh": "图谱与笔记",
+      "summaryEn": "30 concepts, 66-edge prerequisite DAG, and 35 OCW lecture links.",
+      "summaryZh": "30 篇概念笔记、66 条依赖图谱与 35 讲视频索引。"
     },
     {
       "id": "algorithm-atlas",
@@ -87,14 +85,14 @@
       "subTitle": "Algorithms & DS",
       "metricShort": "12 Branches · 135 Topics",
       "accent": "#0f766e",
-      "titleEn": "DivCon Algorithm Study Atlas",
-      "titleZh": "DivCon 算法与数据结构学习图谱",
+      "titleEn": "DivCon Algorithm Atlas",
+      "titleZh": "DivCon 算法知识图谱",
       "repo": "https://github.com/Yuze-Li2026/algorithm-atlas",
       "live": "https://yuze-li2026.github.io/algorithm-atlas/",
       "liveLabelEn": "Web App",
       "liveLabelZh": "网页版",
-      "summaryEn": "Personal offline knowledge graph organizing 12 branches and 135 DSA topics with Markdown note templates, 235 classic practice problems, and spaced repetition.",
-      "summaryZh": "自建离线算法学习图谱，按 12 个分支梳理 135 个知识点、Markdown 笔记模板、235 道经典练习与间隔复习工具。"
+      "summaryEn": "12 branches and 135 DSA topics with offline notes and spaced repetition.",
+      "summaryZh": "12 分支、135 个算法知识点、离线笔记与间隔复习。"
     },
     {
       "id": "stat-learning-numpy",
@@ -106,14 +104,14 @@
       "subTitle": "Statistical ML",
       "metricShort": "19 Models · 59 Plots",
       "accent": "#0f766e",
-      "titleEn": "Statistical Learning Method in Pure NumPy",
-      "titleZh": "《统计学习方法》纯 NumPy 复现练习",
+      "titleEn": "Statistical Learning Method (NumPy)",
+      "titleZh": "《统计学习方法》纯 NumPy 实现",
       "repo": "https://github.com/Yuze-Li2026/stat-learning-numpy",
       "live": "https://yuze-li2026.github.io/stat-learning-numpy/",
       "liveLabelEn": "Atlas",
-      "liveLabelZh": "图鉴",
-      "summaryEn": "Chapter-by-chapter NumPy practice implementations of 19 models from Li Hang's textbook (Perceptron, CART, SVM-SMO, EM, HMM, CRF, SVD, PCA, MCMC, LDA, PageRank) with 59 plots and tests.",
-      "summaryZh": "逐章复现李航《统计学习方法》（第 2 版）19 个经典算法的纯 NumPy 练习代码，附推导笔记、59 张实验图与单元测试。"
+      "liveLabelZh": "在线浏览",
+      "summaryEn": "19 from-scratch NumPy models, derivations, 59 plots, and tests.",
+      "summaryZh": "19 个纯 NumPy 经典模型复现、推导笔记、59 张图与测试。"
     },
     {
       "id": "machine-learning-dojo",
@@ -126,13 +124,13 @@
       "metricShort": "15 Units · Pyodide",
       "accent": "#1b3b6f",
       "titleEn": "Machine Learning Dojo",
-      "titleZh": "Machine Learning Dojo（机器学习练习工作台）",
+      "titleZh": "Machine Learning Dojo",
       "repo": "https://github.com/Yuze-Li2026/machine-learning-dojo",
       "live": "https://yuze-li2026.github.io/machine-learning-dojo/",
       "liveLabelEn": "Workbench",
       "liveLabelZh": "工作台",
-      "summaryEn": "15 progressive pure-NumPy learning units from linear regression and SVM to autograd, CNNs, Pre-LN Transformers, and Micro-GPT, grounded in 39 classic sources and 6 public datasets.",
-      "summaryZh": "15 个纯 NumPy 递进学习单元（线性回归至自动微分、CNN、Pre-LN Transformer 与 Micro-GPT），基于 39 篇一手文献与 6 组真实公开数据集，支持浏览器 Pyodide 运行与计算过程可视化。"
+      "summaryEn": "15 pure-NumPy units from linear regression to Micro-GPT (Pyodide).",
+      "summaryZh": "15 个纯 NumPy 递进单元（线性回归至 Micro-GPT），支持浏览器运行。"
     }
   ],
   "writing": [],
@@ -143,8 +141,8 @@
       "date": "2026.11",
       "titleEn": "Excellence Award, CAET \"AI + Education\" Innovative Application Skills Competition",
       "titleZh": "中国教育技术协会（CAET）“AI+教育”创新应用技能大赛 · 优秀奖",
-      "detailEn": "Team Lead · Project: AI Infra Lab (AI-Collaborative Open-Source Engineering Learning Platform), Collegiate AI Innovation Track",
-      "detailZh": "团队负责人 · 作品《AI Infra Lab——AI 协同构建的开源工程学习与实践平台》（大学生 AI 创新创业组 AI Agent 赛道）",
+      "detailEn": "Team Lead · AI Infra Lab (Collegiate AI Innovation Track)",
+      "detailZh": "团队负责人 · 作品《AI Infra Lab》（大学生 AI 创新创业组 AI Agent 赛道）",
       "certificate": "./assets/cert-caet-2026.jpg"
     }
   ]

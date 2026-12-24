@@ -1,8 +1,8 @@
 # Yuze-Li2026.github.io
 
-Personal homepage of Yuze Li (李煜泽): **https://yuze-li2026.github.io/**
+Personal homepage of Yuze Li: **https://yuze-li2026.github.io/**
 
-All profile fields, education, projects, writing, publications, experience, and awards are stored in `data/projects.json`.
+All profile fields, education, projects, study notes, writing, publications, experience, and awards live in `data/projects.json`.
 
 ```bash
 python scripts/validate.py
