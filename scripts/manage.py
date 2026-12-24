@@ -2,9 +2,10 @@
 """CLI helper to extend data/projects.json without editing HTML or CSS.
 
 Examples:
-  python scripts/manage.py add-honor --date "2027-05" --title-en "National Scholarship" --title-zh "国家奖学金" --detail-en "Top 1% in School of Software"
-  python scripts/manage.py add-experience --date "2027-07 — Present" --title-en "Research Intern, AI Lab" --title-zh "AI 实验室科研实习生"
-  python scripts/manage.py add-publication --date "2027" --title-en "Paper Title" --detail-en "Authors · Venue" --url "https://arxiv.org/abs/..."
+  python scripts/manage.py add-writing --date "2027.01" --title-en "Notes on Matrix Calculus" --url "https://..."
+  python scripts/manage.py add-honor --date "2027.05" --title-en "National Scholarship" --title-zh "国家奖学金"
+  python scripts/manage.py add-experience --date "2027.07" --title-en "Research Intern" --title-zh "科研实习"
+  python scripts/manage.py add-publication --date "2027" --title-en "Paper Title" --url "https://arxiv.org/abs/..."
 """
 from __future__ import annotations
 
@@ -29,6 +30,8 @@ def append_record(section: str, args: argparse.Namespace) -> None:
     }
     if args.url:
         item["url"] = args.url
+    if getattr(args, "certificate", ""):
+        item["certificate"] = args.certificate
     data.setdefault(section, []).insert(0, item)
     MANIFEST.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     subprocess.run([sys.executable, str(ROOT / "scripts" / "validate.py")], check=True)
@@ -36,9 +39,10 @@ def append_record(section: str, args: argparse.Namespace) -> None:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Manage portfolio entries in data/projects.json")
+    parser = argparse.ArgumentParser(description="Manage entries in data/projects.json")
     sub = parser.add_subparsers(dest="cmd", required=True)
     for cmd, section in (
+        ("add-writing", "writing"),
         ("add-honor", "honors"),
         ("add-experience", "experience"),
         ("add-publication", "publications"),
@@ -50,6 +54,8 @@ def main() -> int:
         p.add_argument("--detail-en", default="")
         p.add_argument("--detail-zh", default="")
         p.add_argument("--url", default="")
+        if section == "honors":
+            p.add_argument("--certificate", default="")
         p.set_defaults(section=section)
 
     args = parser.parse_args()

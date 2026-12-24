@@ -4,11 +4,11 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-  <title>Yuze Li — Software Engineering, Nanchang University | CS &amp; AI Open Curriculum</title>
-  <meta name="description" content="Academic homepage and open-source CS & Machine Learning curriculum by Yuze Li (School of Software, Nanchang University): MIT 6.042J Discrete Math, MIT 18.06 Linear Algebra DAG, DivCon Algorithm Atlas, Pure-NumPy Statistical Learning, and Machine Learning Dojo." />
+  <title>Yuze Li</title>
+  <meta name="description" content="Yuze Li — Undergraduate student in Software Engineering at Nanchang University. Notes and open-source projects in mathematics, algorithms, and machine learning." />
   <meta property="og:type" content="profile" />
-  <meta property="og:title" content="Yuze Li — CS & Machine Learning Academic Portfolio" />
-  <meta property="og:description" content="Software Engineering at Nanchang University. Five interconnected, zero-install interactive CS & AI open-source projects—from MIT mathematics and algorithms to pure-NumPy Transformers and Micro-GPT." />
+  <meta property="og:title" content="Yuze Li" />
+  <meta property="og:description" content="Software Engineering, Nanchang University. Mathematics, algorithms, and machine learning." />
   <meta property="og:image" content="https://yuze-li2026.github.io/assets/avatar.jpg" />
   <meta property="og:url" content="https://yuze-li2026.github.io/" />
   <link rel="canonical" href="https://yuze-li2026.github.io/" />
@@ -21,7 +21,7 @@
     "mainEntity": {
       "@type": "Person",
       "name": "Yuze Li",
-      "alternateName": "Yuze-Li2026",
+      "alternateName": "李煜泽",
       "image": "https://yuze-li2026.github.io/assets/avatar.jpg",
       "affiliation": {
         "@type": "CollegeOrUniversity",
@@ -33,38 +33,31 @@
   </script>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a class="brand" href="./">
-        <span class="brand-mark">YL</span>
-        <span class="brand-text">
-          <strong>Yuze Li</strong>
-          <small data-i18n="navSub">Nanchang University · SE</small>
-        </span>
-      </a>
-      <nav class="nav-links" aria-label="Primary">
-        <a href="#pathway" data-i18n="navPathway">Pathway</a>
-        <a href="#projects" data-i18n="navProjects">Projects</a>
-        <a href="#principles" data-i18n="navPrinciples">Principles</a>
-        <a href="#roadmap" data-i18n="navRoadmap">Roadmap</a>
-        <a href="#contact" data-i18n="navContact">Contact</a>
-      </nav>
-      <div class="nav-actions">
-        <button id="lang-btn" class="pill-btn" type="button">中文</button>
-        <button id="theme-btn" class="icon-btn" type="button" title="Toggle theme">◐</button>
-        <a class="pill-btn primary-outline" href="https://github.com/Yuze-Li2026" target="_blank" rel="noopener">GitHub ↗</a>
+  <header class="site-header">
+    <nav class="nav" aria-label="Primary">
+      <div id="nav-links" class="nav-links"></div>
+      <div class="nav-controls">
+        <button id="lang-btn" class="text-btn" type="button">中文</button>
+        <span class="sep">·</span>
+        <button id="theme-btn" class="text-btn" type="button" aria-label="Toggle color theme">◐</button>
       </div>
-    </div>
+    </nav>
   </header>
 
-  <main id="root" class="container"></main>
+  <main id="root" class="page"></main>
 
   <footer class="site-footer">
-    <div class="footer-inner">
-      <span>Yuze Li · School of Software, Nanchang University (<a href="https://github.com/Yuze-Li2026" target="_blank" rel="noopener">@Yuze-Li2026</a>)</span>
-      <span><a href="./llms.txt">llms.txt</a> · <a href="./data/projects.json">projects.json</a> · <a href="https://github.com/Yuze-Li2026/Yuze-Li2026.github.io" target="_blank" rel="noopener">Source</a></span>
-    </div>
+    <span id="footer-copy">© 2026 Yuze Li</span>
+    <a href="https://github.com/Yuze-Li2026/Yuze-Li2026.github.io" target="_blank" rel="noopener">Source</a>
   </footer>
+
+  <dialog id="cert-modal" class="cert-modal">
+    <div class="cert-bar">
+      <span id="cert-title"></span>
+      <form method="dialog"><button class="text-btn" aria-label="Close">✕</button></form>
+    </div>
+    <img id="cert-img" alt="Certificate" />
+  </dialog>
 
   <script type="module" src="./app.js"></script>
 </body>
