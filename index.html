@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <title>Yuze Li — Open-Source CS &amp; Machine Learning Curriculum Hub</title>
+  <meta name="description" content="Open-source Computer Science & Machine Learning self-study curriculum by Yuze Li: MIT 6.042J Discrete Math, MIT 18.06 Linear Algebra DAG, DivCon Algorithm Atlas, Pure-NumPy Statistical Learning, and Machine Learning Dojo (Linear Regression to Micro-GPT)." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Yuze Li — Open-Source CS & Machine Learning Curriculum Hub" />
+  <meta property="og:description" content="Five interconnected, zero-install interactive CS & AI open-source projects—from MIT mathematics and algorithms to pure-NumPy Transformers and Micro-GPT." />
+  <meta property="og:url" content="https://yuze-li2026.github.io/" />
+  <link rel="canonical" href="https://yuze-li2026.github.io/" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "Yuze Li — Open-Source CS & Machine Learning Self-Study Curriculum",
+    "url": "https://yuze-li2026.github.io/",
+    "author": {
+      "@type": "Person",
+      "name": "Yuze Li",
+      "sameAs": ["https://github.com/Yuze-Li2026"]
+    },
+    "hasPart": [
+      { "@type": "Course", "name": "MIT 6.042J Discrete Mathematics Reader", "url": "https://yuze-li2026.github.io/discrete-mathematics/" },
+      { "@type": "Course", "name": "MIT 18.06 Linear Algebra Interactive DAG", "url": "https://yuze-li2026.github.io/linear-algebra-map/" },
+      { "@type": "SoftwareApplication", "name": "DivCon Algorithm Atlas", "url": "https://yuze-li2026.github.io/algorithm-atlas/" },
+      { "@type": "SoftwareSourceCode", "name": "stat-learning-numpy", "url": "https://yuze-li2026.github.io/stat-learning-numpy/" },
+      { "@type": "Course", "name": "Machine Learning Dojo", "url": "https://yuze-li2026.github.io/machine-learning-dojo/" }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./">
+        <span class="brand-mark">YL</span>
+        <span class="brand-text">
+          <strong>Yuze Li</strong>
+          <small data-i18n="navSub">CS &amp; AI Open Curriculum</small>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#pathway" data-i18n="navPathway">Pathway</a>
+        <a href="#projects" data-i18n="navProjects">Projects</a>
+        <a href="#principles" data-i18n="navPrinciples">Principles</a>
+        <a href="#roadmap" data-i18n="navRoadmap">Roadmap</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="lang-btn" class="pill-btn" type="button">中文</button>
+        <button id="theme-btn" class="icon-btn" type="button" title="Toggle theme">◐</button>
+        <a class="pill-btn primary-outline" href="https://github.com/Yuze-Li2026" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="root" class="container"></main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>Yuze Li (<a href="https://github.com/Yuze-Li2026" target="_blank" rel="noopener">@Yuze-Li2026</a>) · Open-Source CS &amp; AI Self-Study Ecosystem</span>
+      <span><a href="./llms.txt">llms.txt</a> · <a href="./data/projects.json">projects.json</a> · <a href="https://github.com/Yuze-Li2026/Yuze-Li2026.github.io" target="_blank" rel="noopener">Source</a></span>
+    </div>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

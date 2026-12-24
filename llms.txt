@@ -1,0 +1,18 @@
+# Yuze Li (Yuze-Li2026) — Open-Source CS & Machine Learning Curriculum Hub
+
+> Building an interconnected, primary-source-grounded open-source Computer Science & AI curriculum. Every repository pairs classic MIT courses or peer-reviewed papers with verifiable math, zero-framework pure-NumPy implementations, and zero-install interactive web tools.
+
+- Portal: https://yuze-li2026.github.io/
+- GitHub Profile: https://github.com/Yuze-Li2026
+
+## Live Interactive Projects
+- [01 · Mathematics] MIT 6.042J Discrete Mathematics: Live=https://yuze-li2026.github.io/discrete-mathematics/ | Repo=https://github.com/Yuze-Li2026/discrete-mathematics — 25 self-contained Chinese lectures for MIT 6.042J (Fall 2010) covering Proofs & Number Theory, Graph Theory, Recurrences & Counting, and Discrete Probability, with 77 solved exercises, 22 Mermaid diagrams, cheatsheet, glossary, and Python math verifiers.
+- [02 · Mathematics] MIT 18.06 Linear Algebra DAG: Live=https://yuze-li2026.github.io/linear-algebra-map/ | Repo=https://github.com/Yuze-Li2026/linear-algebra-map — Gilbert Strang's MIT 18.06 structured as an interactive 30-concept prerequisite DAG (66 verified dependency edges, 11 depth layers) with 5 study tracks, KaTeX derivations, worked examples, Obsidian vault support, and 35 MIT OCW video anchors.
+- [03 · Algorithms & DS] DivCon Algorithm Atlas: Live=https://yuze-li2026.github.io/algorithm-atlas/ | Repo=https://github.com/Yuze-Li2026/algorithm-atlas — Offline-first interactive Data Structures & Algorithms atlas spanning 12 branches and 135 topics (DP, Graphs, Segment Tree/DSU, KMP/SAM, Geometry, Number Theory, Game Theory) with Markdown notes, 235 classic problems, spaced repetition, and Android/Windows apps.
+- [04 · Statistical ML] Statistical Learning in Pure NumPy: Live=https://yuze-li2026.github.io/stat-learning-numpy/ | Repo=https://github.com/Yuze-Li2026/stat-learning-numpy — From-scratch pure-NumPy implementations of 19 classic models from Li Hang's textbook (Perceptron, kNN/KD-Tree, CART, SVM-SMO, AdaBoost, EM, HMM, CRF, SVD, PCA, LSA/pLSA, MCMC, LDA, PageRank) with KaTeX derivations, 59 real Matplotlib plots, and strict zero-warning tests.
+- [05 · Modern ML & LLM] Machine Learning Dojo (ML → Micro-GPT): Live=https://yuze-li2026.github.io/machine-learning-dojo/ | Repo=https://github.com/Yuze-Li2026/machine-learning-dojo — Flagship interactive workbench spanning 6 stages and 15 pure-NumPy units—from Linear Regression and Kernel SVM to Reverse-Mode Autograd, CNNs, Pre-LN Transformers, Calibration/SHAP, and Micro-GPT—grounded in 39 verified classic papers, 6 SHA-256 public datasets, live ECharts traces, and in-browser Pyodide WASM execution.
+
+## Planned Future Tracks
+- Probability, Statistics & Information Theory: Measure-free intuition to concentration inequalities, KL divergence, variational inference, and coding bounds.
+- Computer Systems & Numerical Computing: Memory hierarchy, BLAS/GEMM tiling, automatic differentiation compilers, and GPU kernel fundamentals.
+- Reinforcement Learning & LLM Post-Training: MDPs, Bellman equations, policy gradients, PPO, DPO, and verifiable reasoning benchmarks from scratch.

@@ -1,0 +1,48 @@
+name: Validate & Deploy CS & AI Portfolio Portal
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+      - name: Validate data/projects.json, favicon.svg, llms.txt & sitemap.xml
+        run: python scripts/validate.py --check
+      - name: Stage static site bundle
+        run: |
+          mkdir -p _site/data
+          cp index.html styles.css app.js favicon.svg llms.txt sitemap.xml robots.txt .nojekyll _site/
+          cp data/projects.json _site/data/
+      - if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
