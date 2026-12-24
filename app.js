@@ -290,7 +290,7 @@ function render() {
 
 async function init() {
   applyTheme();
-  const res = await fetch('./data/projects.json?v=4');
+  const res = await fetch('./data/projects.json?v=5');
   data = await res.json();
   render();
 

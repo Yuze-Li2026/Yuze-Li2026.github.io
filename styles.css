@@ -113,26 +113,29 @@ a:hover {
   padding-bottom: 56px;
 }
 
+a:focus:not(:focus-visible), button:focus:not(:focus-visible) { outline: none; }
+a:focus-visible, button:focus-visible { outline: 1.5px solid var(--link); outline-offset: 3px; border-radius: 3px; }
+
 /* About / Intro */
 .intro {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 152px;
-  gap: 36px;
-  align-items: start;
-  margin-bottom: 44px;
+  grid-template-columns: minmax(0, 1fr) 118px;
+  gap: 28px;
+  align-items: center;
+  margin-bottom: 36px;
 }
 
 .intro-body {
-  padding-top: 8px;
+  padding-top: 0;
 }
 
 .intro h1 {
   font-family: var(--font-serif);
   font-size: 32px;
   font-weight: 600;
-  line-height: 1.2;
+  line-height: 1.18;
   letter-spacing: -0.015em;
-  margin: 0 0 14px;
+  margin: 0 0 10px;
 }
 
 .name-sub {
@@ -144,6 +147,7 @@ a:hover {
 
 .bio p {
   margin: 0 0 10px;
+  font-size: 15.5px;
   color: var(--ink-2);
 }
 .bio p:last-child { margin-bottom: 0; }
@@ -164,7 +168,7 @@ a:hover {
 }
 
 .inline-links {
-  margin-top: 18px;
+  margin-top: 14px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -174,13 +178,14 @@ a:hover {
 }
 
 .portrait {
-  width: 156px;
-  height: 196px;
+  width: 118px;
+  height: 148px;
   padding: 3px;
   border-radius: 7px;
   overflow: hidden;
   border: 1px solid var(--rule);
   background: var(--surface);
+  justify-self: end;
 }
 .portrait img {
   width: 100%;

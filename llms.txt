@@ -1,6 +1,6 @@
 # Yuze Li (李煜泽)
 
-> Notes and code on mathematics, algorithms, and machine learning.
+> Mathematics, algorithms and code.
 
 - Affiliation: School of Software, Nanchang University (B.Eng. in Software Engineering)
 - Website: https://yuze-li2026.github.io/
