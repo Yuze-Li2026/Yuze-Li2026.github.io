@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://yuze-li2026.github.io/</loc></url>
-  <url><loc>https://yuze-li2026.github.io/machine-learning-dojo/</loc></url>
-  <url><loc>https://yuze-li2026.github.io/stat-learning-numpy/</loc></url>
-  <url><loc>https://yuze-li2026.github.io/algorithm-atlas/</loc></url>
-  <url><loc>https://yuze-li2026.github.io/linear-algebra-map/</loc></url>
   <url><loc>https://yuze-li2026.github.io/discrete-mathematics/</loc></url>
+  <url><loc>https://yuze-li2026.github.io/linear-algebra-map/</loc></url>
+  <url><loc>https://yuze-li2026.github.io/algorithm-atlas/</loc></url>
+  <url><loc>https://yuze-li2026.github.io/stat-learning-numpy/</loc></url>
+  <url><loc>https://yuze-li2026.github.io/machine-learning-dojo/</loc></url>
 </urlset>

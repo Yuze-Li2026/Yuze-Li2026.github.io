@@ -1,17 +1,17 @@
 # Yuze Li (李煜泽)
 
-> I am an undergraduate student in Software Engineering at the School of Software, Nanchang University. My interests center on the mathematical foundations of computer science, algorithms, and machine learning. I learn primarily from original textbooks and papers, and verify my understanding by writing minimal implementations from scratch.
+> I am an undergraduate student in Software Engineering at the School of Software, Nanchang University. I am currently building my foundations in computer science mathematics, algorithms, and machine learning—working through classic courses and textbooks while keeping structured study notes and from-scratch practice implementations in public.
 
 - Affiliation: School of Software, Nanchang University (B.Eng. in Software Engineering)
 - Website: https://yuze-li2026.github.io/
 - GitHub: https://github.com/Yuze-Li2026
 
-## Selected Projects
-- Machine Learning Dojo: https://yuze-li2026.github.io/machine-learning-dojo/ | https://github.com/Yuze-Li2026/machine-learning-dojo — 15 pure-NumPy units from linear regression and kernel SVM to autograd, CNNs, Pre-LN Transformers, and Micro-GPT, paired with 39 primary sources, 6 public datasets, and in-browser Pyodide execution.
-- Statistical Learning in Pure NumPy: https://yuze-li2026.github.io/stat-learning-numpy/ | https://github.com/Yuze-Li2026/stat-learning-numpy — From-scratch NumPy implementations of 19 models from Li Hang's Statistical Learning Method (Perceptron, kNN, CART, SVM-SMO, EM, HMM, CRF, SVD, PCA, MCMC, LDA, PageRank) with 59 plots and regression tests.
-- DivCon Algorithm Atlas: https://yuze-li2026.github.io/algorithm-atlas/ | https://github.com/Yuze-Li2026/algorithm-atlas — Offline-capable knowledge graph covering 12 branches and 135 data structures and algorithms topics with Markdown note templates, 235 practice problems, spaced repetition, and Web/Android/Windows builds.
-- MIT 18.06 Linear Algebra Map: https://yuze-li2026.github.io/linear-algebra-map/ | https://github.com/Yuze-Li2026/linear-algebra-map — 30 structured study notes for Gilbert Strang's MIT 18.06 organized as a verified 66-edge prerequisite DAG with interactive graph exploration, KaTeX derivations, Obsidian support, and 35 OCW video anchors.
-- MIT 6.042J Discrete Mathematics Notes: https://yuze-li2026.github.io/discrete-mathematics/ | https://github.com/Yuze-Li2026/discrete-mathematics — 25 self-contained Chinese lectures for MIT 6.042J (Fall 2010) covering proofs, number theory, graph theory, recurrences, counting, and discrete probability, with 77 solved exercises, cheatsheet, and Python verifiers.
+## Foundations & Study Notes
+- MIT 6.042J Discrete Mathematics Notes: https://yuze-li2026.github.io/discrete-mathematics/ | https://github.com/Yuze-Li2026/discrete-mathematics — 25 self-study Chinese lectures following MIT 6.042J (Fall 2010) on proofs, number theory, graph theory, recurrences, counting, and discrete probability, with 77 exercises and Python verifiers.
+- MIT 18.06 Linear Algebra Knowledge Graph: https://yuze-li2026.github.io/linear-algebra-map/ | https://github.com/Yuze-Li2026/linear-algebra-map — 30 concept notes for Gilbert Strang's MIT 18.06 organized as a verified 66-edge prerequisite DAG with an interactive graph reader, Obsidian vault, and 35 OCW video links.
+- DivCon Algorithm Study Atlas: https://yuze-li2026.github.io/algorithm-atlas/ | https://github.com/Yuze-Li2026/algorithm-atlas — Personal offline knowledge graph organizing 12 branches and 135 DSA topics with Markdown note templates, 235 classic practice problems, and spaced repetition.
+- Statistical Learning Method in Pure NumPy: https://yuze-li2026.github.io/stat-learning-numpy/ | https://github.com/Yuze-Li2026/stat-learning-numpy — Chapter-by-chapter NumPy practice implementations of 19 models from Li Hang's textbook (Perceptron, CART, SVM-SMO, EM, HMM, CRF, SVD, PCA, MCMC, LDA, PageRank) with 59 plots and tests.
+- Machine Learning Dojo: https://yuze-li2026.github.io/machine-learning-dojo/ | https://github.com/Yuze-Li2026/machine-learning-dojo — 15 progressive pure-NumPy learning units from linear regression and SVM to autograd, CNNs, Pre-LN Transformers, and Micro-GPT, grounded in 39 classic sources and 6 public datasets.
 
 ## Awards
 - 2026.11: Excellence Award, CAET "AI + Education" Innovative Application Skills Competition — Team Lead · Project: AI Infra Lab (AI-Collaborative Open-Source Engineering Learning Platform), Collegiate AI Innovation Track

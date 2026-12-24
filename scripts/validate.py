@@ -21,11 +21,15 @@ def generate_llms(data: dict) -> str:
         f"- Affiliation: {p['affiliationEn']} ({p['degreeEn']})",
         f"- Website: {p['portalUrl']}",
         f"- GitHub: {p['githubUrl']}",
-        "",
-        "## Selected Projects",
     ]
-    for item in data["projects"]:
-        lines.append(f"- {item['titleEn']}: {item['live']} | {item['repo']} — {item['summaryEn']}")
+    if data.get("projects"):
+        lines += ["", "## Projects"]
+        for item in data["projects"]:
+            lines.append(f"- {item['titleEn']}: {item.get('live', '')} | {item.get('repo', '')} — {item['summaryEn']}")
+    if data.get("studyBase"):
+        lines += ["", "## Foundations & Study Notes"]
+        for item in data["studyBase"]:
+            lines.append(f"- {item['titleEn']}: {item['live']} | {item['repo']} — {item['summaryEn']}")
     if data.get("honors"):
         lines += ["", "## Awards"]
         for h in data["honors"]:
@@ -38,7 +42,8 @@ def generate_llms(data: dict) -> str:
 
 
 def generate_sitemap(data: dict) -> str:
-    urls = [data["profile"]["portalUrl"]] + [item["live"] for item in data["projects"]]
+    all_items = list(data.get("projects", [])) + list(data.get("studyBase", []))
+    urls = [data["profile"]["portalUrl"]] + [item["live"] for item in all_items if item.get("live")]
     body = "\n".join(f"  <url><loc>{u}</loc></url>" for u in urls)
     return (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -54,8 +59,9 @@ def main() -> int:
     args = parser.parse_args()
 
     data = json.loads((ROOT / "data" / "projects.json").read_text(encoding="utf-8"))
-    projects = data.get("projects", [])
-    assert len(projects) >= 5, f"Expected >= 5 projects, found {len(projects)}"
+    study_items = data.get("studyBase", [])
+    proj_items = data.get("projects", [])
+    assert len(study_items) + len(proj_items) >= 5, "Expected >= 5 entries across projects & studyBase"
 
     avatar_rel = data["profile"].get("avatar", "").lstrip("./")
     assert avatar_rel and (ROOT / avatar_rel).exists(), f"Missing avatar asset: {avatar_rel}"
@@ -65,14 +71,14 @@ def main() -> int:
         if cert:
             assert (ROOT / cert).exists(), f"Missing certificate asset: {cert}"
 
-    for key in ("writing", "publications", "experience", "honors"):
+    for key in ("projects", "studyBase", "writing", "publications", "experience", "honors"):
         assert isinstance(data.get(key, []), list), f"'{key}' must be a JSON array"
 
     ids = set()
-    for pr in projects:
-        for req in ("id", "titleEn", "titleZh", "repo", "live", "summaryEn", "summaryZh"):
-            assert pr.get(req), f"Project missing required field '{req}': {pr}"
-        assert pr["id"] not in ids, f"Duplicate project id: {pr['id']}"
+    for pr in proj_items + study_items:
+        for req in ("id", "titleEn", "titleZh", "summaryEn", "summaryZh"):
+            assert pr.get(req), f"Entry missing required field '{req}': {pr}"
+        assert pr["id"] not in ids, f"Duplicate id: {pr['id']}"
         ids.add(pr["id"])
 
     ET.parse(ROOT / "favicon.svg")
@@ -95,7 +101,7 @@ def main() -> int:
         llms_path.write_text(llms_expected, encoding="utf-8", newline="\n")
         sitemap_path.write_text(sitemap_expected, encoding="utf-8", newline="\n")
 
-    print(f"[OK] Validated {len(projects)} projects, avatar, certificates, favicon.svg, llms.txt & sitemap.xml")
+    print(f"[OK] Validated {len(proj_items)} projects + {len(study_items)} studyBase entries, avatar, certificates, llms.txt & sitemap.xml")
     return 0
 
 

@@ -1,17 +1,19 @@
-const STORAGE_LANG = 'yl_lang_v2';
-const STORAGE_THEME = 'yl_theme_v2';
+const STORAGE_LANG = 'yl_lang_v3';
+const STORAGE_THEME = 'yl_theme_v3';
 
 const T = {
   en: {
     navAbout: 'About',
     navProjects: 'Projects',
+    navStudy: 'Study Notes',
     navWriting: 'Writing',
     navPubs: 'Publications',
     navExp: 'Experience',
     navAwards: 'Awards',
     navContact: 'Contact',
     secEducation: 'Education',
-    secProjects: 'Selected Projects',
+    secProjects: 'Projects',
+    secStudy: 'Foundations & Study Notes',
     secWriting: 'Writing',
     secPubs: 'Publications',
     secExp: 'Experience',
@@ -26,27 +28,25 @@ const T = {
     phone: 'Phone',
     copy: 'copy',
     copied: 'copied',
-    all: 'All',
-    math: 'Mathematics',
-    algorithms: 'Algorithms',
-    ml: 'Machine Learning',
   },
   zh: {
     navAbout: '关于',
-    navProjects: '项目',
+    navProjects: '作品',
+    navStudy: '知识体系',
     navWriting: '随笔',
     navPubs: '论文',
     navExp: '经历',
     navAwards: '奖项',
     navContact: '联系',
     secEducation: '教育背景',
-    secProjects: '开源项目',
+    secProjects: '个人作品',
+    secStudy: '知识体系与学习记录',
     secWriting: '笔记与随笔',
     secPubs: '发表与报告',
     secExp: '科研与实习',
     secAwards: '获奖经历',
     secContact: '联系方式',
-    code: '源码',
+    code: '仓库',
     cert: '证书',
     emailGmail: '邮箱 (Gmail)',
     emailQq: '邮箱 (QQ)',
@@ -55,17 +55,12 @@ const T = {
     phone: '电话',
     copy: '复制',
     copied: '已复制',
-    all: '全部',
-    math: '数学',
-    algorithms: '算法',
-    ml: '机器学习',
   },
 };
 
 let data = null;
 let lang = localStorage.getItem(STORAGE_LANG) || 'en';
 let theme = localStorage.getItem(STORAGE_THEME) || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-let activeCat = 'all';
 
 const t = (k) => (T[lang] || T.en)[k] || k;
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -84,12 +79,11 @@ function applyLangChrome() {
 }
 
 function renderNav() {
-  const links = [
-    ['#about', t('navAbout')],
-    ['#projects', t('navProjects')],
-  ];
-  if (data.writing?.length) links.push(['#writing', t('navWriting')]);
+  const links = [['#about', t('navAbout')]];
   if (data.publications?.length) links.push(['#publications', t('navPubs')]);
+  if (data.projects?.length) links.push(['#projects', t('navProjects')]);
+  if (data.studyBase?.length) links.push(['#study', t('navStudy')]);
+  if (data.writing?.length) links.push(['#writing', t('navWriting')]);
   if (data.experience?.length) links.push(['#experience', t('navExp')]);
   if (data.honors?.length) links.push(['#awards', t('navAwards')]);
   links.push(['#contact', t('navContact')]);
@@ -97,6 +91,27 @@ function renderNav() {
   document.getElementById('nav-links').innerHTML = links
     .map(([href, label]) => `<a href="${href}">${esc(label)}</a>`)
     .join('');
+}
+
+function renderEntrySection(id, heading, items) {
+  if (!items || !items.length) return '';
+  return `<section id="${id}" class="section">
+    <h2>${esc(heading)}</h2>
+    <ul class="entry-list">
+      ${items.map((pr) => `
+        <li>
+          <div class="entry-head">
+            <span class="entry-title">${esc(lang === 'en' ? pr.titleEn : pr.titleZh)}</span>
+            <span class="entry-links">
+              ${pr.live ? `<a href="${esc(pr.live)}" target="_blank" rel="noopener">[${esc(lang === 'en' ? (pr.liveLabelEn || 'Live') : (pr.liveLabelZh || '在线'))}]</a>` : ''}
+              ${pr.repo ? `<a href="${esc(pr.repo)}" target="_blank" rel="noopener">[${t('code')}]</a>` : ''}
+            </span>
+          </div>
+          <p class="entry-desc">${esc(lang === 'en' ? pr.summaryEn : pr.summaryZh)}</p>
+        </li>
+      `).join('')}
+    </ul>
+  </section>`;
 }
 
 function renderCvSection(id, heading, items) {
@@ -132,10 +147,6 @@ function render() {
   const p = data.profile;
   const bio = lang === 'en' ? p.bioEn : p.bioZh;
   const c = p.contacts || {};
-  const showFilter = data.projects.length >= 8;
-  const projects = showFilter && activeCat !== 'all'
-    ? data.projects.filter((item) => item.category === activeCat)
-    : data.projects;
 
   const headingHtml = lang === 'en'
     ? `<h1>${esc(p.name)}</h1>`
@@ -167,7 +178,7 @@ function render() {
           <span class="sep">/</span>
           <a href="mailto:${esc(c.emailPrimary)}">Email</a>
           <span class="sep">/</span>
-          <a href="#projects">${t('navProjects')}</a>
+          <a href="#study">${t('navStudy')}</a>
           <span class="sep">/</span>
           <a href="#contact">${t('navContact')}</a>
         </div>
@@ -194,29 +205,9 @@ function render() {
 
     ${renderCvSection('publications', t('secPubs'), data.publications)}
     ${renderCvSection('experience', t('secExp'), data.experience)}
+    ${renderEntrySection('projects', t('secProjects'), data.projects)}
+    ${renderEntrySection('study', t('secStudy'), data.studyBase)}
     ${renderCvSection('writing', t('secWriting'), data.writing)}
-
-    <section id="projects" class="section">
-      <h2>${t('secProjects')}</h2>
-      ${showFilter ? `<div class="minimal-filter">
-        ${['all', 'math', 'algorithms', 'ml'].map((cat) => `<button type="button" class="${activeCat === cat ? 'active' : ''}" data-cat="${cat}">${t(cat)}</button>`).join('')}
-      </div>` : ''}
-      <ul class="entry-list">
-        ${projects.map((pr) => `
-          <li>
-            <div class="entry-head">
-              <span class="entry-title">${esc(lang === 'en' ? pr.titleEn : pr.titleZh)}</span>
-              <span class="entry-links">
-                <a href="${esc(pr.live)}" target="_blank" rel="noopener">[${esc(lang === 'en' ? pr.liveLabelEn : pr.liveLabelZh)}]</a>
-                <a href="${esc(pr.repo)}" target="_blank" rel="noopener">[${t('code')}]</a>
-              </span>
-            </div>
-            <p class="entry-desc">${esc(lang === 'en' ? pr.summaryEn : pr.summaryZh)}</p>
-          </li>
-        `).join('')}
-      </ul>
-    </section>
-
     ${renderCvSection('awards', t('secAwards'), data.honors)}
 
     <section id="contact" class="section">
@@ -250,15 +241,11 @@ function render() {
       } catch {}
     });
   });
-
-  document.querySelectorAll('.minimal-filter button').forEach((btn) => {
-    btn.addEventListener('click', () => { activeCat = btn.dataset.cat; render(); });
-  });
 }
 
 async function init() {
   applyTheme();
-  const res = await fetch('./data/projects.json');
+  const res = await fetch('./data/projects.json?v=3');
   data = await res.json();
   render();
 
