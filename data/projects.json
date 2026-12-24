@@ -1,13 +1,39 @@
 {
+  "schemaVersion": 2,
   "profile": {
     "name": "Yuze Li",
+    "nameZh": "李宇泽",
     "handle": "Yuze-Li2026",
+    "avatar": "./assets/avatar.jpg",
     "githubUrl": "https://github.com/Yuze-Li2026",
     "portalUrl": "https://yuze-li2026.github.io/",
+    "affiliationEn": "School of Software, Nanchang University",
+    "affiliationZh": "南昌大学 · 软件学院",
+    "degreeEn": "B.Eng. in Software Engineering",
+    "degreeZh": "软件工程专业（本科）",
+    "interestsEn": [
+      "Machine Learning & Deep Learning",
+      "Mathematical Foundations",
+      "Algorithms & Data Structures",
+      "Interactive Open CS Education"
+    ],
+    "interestsZh": [
+      "机器学习与深度学习",
+      "计算机数学基础",
+      "算法与数据结构",
+      "交互式开源教学工具"
+    ],
     "taglineEn": "Mathematics, Algorithms & Pure-NumPy Machine Learning — From First Principles.",
-    "taglineZh": "从第一性原理出发的开源 CS 与机器学习自学体系：数学基石、算法图谱与纯 NumPy 手写实现。",
-    "bioEn": "Building an interconnected, primary-source-grounded open-source Computer Science & AI curriculum. Every repository pairs classic MIT courses or peer-reviewed papers with verifiable math, zero-framework pure-NumPy implementations, and zero-install interactive web tools.",
-    "bioZh": "持续构建一套立足一手经典教材与论文的开源计算机与人工智能自学体系：将 MIT 核心数学、算法与数据结构、统计学习与现代深度学习（直至 Micro-GPT）打通为可验证、可交互、零安装的开源学习工具。"
+    "taglineZh": "从第一性原理出发：开源计算机数学、算法图谱与纯 NumPy 机器学习实战体系。",
+    "bioEn": "Undergraduate student in Software Engineering at the School of Software, Nanchang University. Building an interconnected, primary-source-grounded open-source Computer Science & AI curriculum—pairing MIT OCW courses and classic papers with verifiable math, pure-NumPy implementations from scratch, and zero-install interactive web tools.",
+    "bioZh": "南昌大学软件学院软件工程在读本科生。持续构建一套立足一手经典教材与论文的开源 CS 与机器学习自学体系——将 MIT 核心数学、算法与数据结构、统计学习与现代深度学习（直至 Micro-GPT）打通为可验证、可交互、零安装的开源工具。",
+    "contacts": {
+      "emailPrimary": "frederigjwilkinsegv104@gmail.com",
+      "emailSecondary": "2156219087@qq.com",
+      "wechat": "li13879575708",
+      "qq": "2156219087",
+      "phone": "13879575708"
+    }
   },
   "projects": [
     {
@@ -17,6 +43,11 @@
       "stageZh": "01 · 数学基础",
       "category": "math",
       "symbol": "∀",
+      "shortTitle": "MIT 6.042J",
+      "subTitle": "Discrete Math",
+      "metricShort": "25 Lectures · 77 Ex.",
+      "accent": "#1b3b6f",
+      "ciWorkflow": "ci.yml",
       "titleEn": "MIT 6.042J Discrete Mathematics",
       "titleZh": "MIT 6.042J 离散数学讲义与阅读器",
       "repo": "https://github.com/Yuze-Li2026/discrete-mathematics",
@@ -37,6 +68,11 @@
       "stageZh": "02 · 数学基础",
       "category": "math",
       "symbol": "λ",
+      "shortTitle": "MIT 18.06",
+      "subTitle": "Linear Algebra",
+      "metricShort": "30 Concepts · 66 Edges",
+      "accent": "#1b3b6f",
+      "ciWorkflow": "ci.yml",
       "titleEn": "MIT 18.06 Linear Algebra DAG",
       "titleZh": "MIT 18.06 线性代数知识图谱",
       "repo": "https://github.com/Yuze-Li2026/linear-algebra-map",
@@ -57,6 +93,11 @@
       "stageZh": "03 · 算法与数据结构",
       "category": "algorithms",
       "symbol": "Ω",
+      "shortTitle": "DivCon",
+      "subTitle": "Algorithms & DS",
+      "metricShort": "12 Branches · 135 Topics",
+      "accent": "#0f766e",
+      "ciWorkflow": "ci.yml",
       "titleEn": "DivCon Algorithm Atlas",
       "titleZh": "DivCon 算法与数据结构交互图谱",
       "repo": "https://github.com/Yuze-Li2026/algorithm-atlas",
@@ -77,6 +118,11 @@
       "stageZh": "04 · 统计学习方法",
       "category": "ml",
       "symbol": "Σ",
+      "shortTitle": "Li Hang 2nd Ed.",
+      "subTitle": "Statistical ML",
+      "metricShort": "19 Models · 59 Plots",
+      "accent": "#0f766e",
+      "ciWorkflow": "ci.yml",
       "titleEn": "Statistical Learning in Pure NumPy",
       "titleZh": "《统计学习方法》纯 NumPy 复现图鉴",
       "repo": "https://github.com/Yuze-Li2026/stat-learning-numpy",
@@ -97,6 +143,11 @@
       "stageZh": "05 · 现代深度学习与大模型",
       "category": "ml",
       "symbol": "∂",
+      "shortTitle": "ML Dojo",
+      "subTitle": "ML → Micro-GPT",
+      "metricShort": "15 Units · Pyodide",
+      "accent": "#9a3412",
+      "ciWorkflow": "ci.yml",
       "titleEn": "Machine Learning Dojo (ML → Micro-GPT)",
       "titleZh": "Machine Learning Dojo · 纯 NumPy 实战道场",
       "repo": "https://github.com/Yuze-Li2026/machine-learning-dojo",
@@ -112,11 +163,14 @@
       "featured": true
     }
   ],
+  "publications": [],
+  "experience": [],
+  "honors": [],
   "plannedTracks": [
     {
       "titleEn": "Probability, Statistics & Information Theory",
       "titleZh": "概率论、数理统计与信息论",
-      "descEn": "Measure-free intuition to concentration inequalities, KL divergence, variational inference, and coding bounds.",
+      "descEn": "From probability distributions and concentration inequalities to entropy, KL divergence, and variational inference.",
       "descZh": "从概率分布、集中不等式到信息熵、KL 散度与变分推断基础。"
     },
     {

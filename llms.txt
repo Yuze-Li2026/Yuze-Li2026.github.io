@@ -1,7 +1,8 @@
-# Yuze Li (Yuze-Li2026) — Open-Source CS & Machine Learning Curriculum Hub
+# Yuze Li (Yuze-Li2026) — Academic Portfolio & CS/AI Open Curriculum Hub
 
-> Building an interconnected, primary-source-grounded open-source Computer Science & AI curriculum. Every repository pairs classic MIT courses or peer-reviewed papers with verifiable math, zero-framework pure-NumPy implementations, and zero-install interactive web tools.
+> Undergraduate student in Software Engineering at the School of Software, Nanchang University. Building an interconnected, primary-source-grounded open-source Computer Science & AI curriculum—pairing MIT OCW courses and classic papers with verifiable math, pure-NumPy implementations from scratch, and zero-install interactive web tools.
 
+- Affiliation: School of Software, Nanchang University (B.Eng. in Software Engineering)
 - Portal: https://yuze-li2026.github.io/
 - GitHub Profile: https://github.com/Yuze-Li2026
 
@@ -13,6 +14,6 @@
 - [05 · Modern ML & LLM] Machine Learning Dojo (ML → Micro-GPT): Live=https://yuze-li2026.github.io/machine-learning-dojo/ | Repo=https://github.com/Yuze-Li2026/machine-learning-dojo — Flagship interactive workbench spanning 6 stages and 15 pure-NumPy units—from Linear Regression and Kernel SVM to Reverse-Mode Autograd, CNNs, Pre-LN Transformers, Calibration/SHAP, and Micro-GPT—grounded in 39 verified classic papers, 6 SHA-256 public datasets, live ECharts traces, and in-browser Pyodide WASM execution.
 
 ## Planned Future Tracks
-- Probability, Statistics & Information Theory: Measure-free intuition to concentration inequalities, KL divergence, variational inference, and coding bounds.
+- Probability, Statistics & Information Theory: From probability distributions and concentration inequalities to entropy, KL divergence, and variational inference.
 - Computer Systems & Numerical Computing: Memory hierarchy, BLAS/GEMM tiling, automatic differentiation compilers, and GPU kernel fundamentals.
 - Reinforcement Learning & LLM Post-Training: MDPs, Bellman equations, policy gradients, PPO, DPO, and verifiable reasoning benchmarks from scratch.

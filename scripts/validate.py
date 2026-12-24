@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate data/projects.json, check SVG/HTML integrity, and sync llms.txt & sitemap.xml."""
+"""Validate data/projects.json, avatar/favicon/HTML assets, and sync llms.txt & sitemap.xml."""
 from __future__ import annotations
 
 import argparse
@@ -14,10 +14,11 @@ ROOT = Path(__file__).resolve().parent.parent
 def generate_llms(data: dict) -> str:
     p = data["profile"]
     lines = [
-        f"# {p['name']} ({p['handle']}) — Open-Source CS & Machine Learning Curriculum Hub",
+        f"# {p['name']} ({p['handle']}) — Academic Portfolio & CS/AI Open Curriculum Hub",
         "",
         f"> {p['bioEn']}",
         "",
+        f"- Affiliation: {p['affiliationEn']} ({p['degreeEn']})",
         f"- Portal: {p['portalUrl']}",
         f"- GitHub Profile: {p['githubUrl']}",
         "",
@@ -25,6 +26,14 @@ def generate_llms(data: dict) -> str:
     ]
     for item in data["projects"]:
         lines.append(f"- [{item['stage']}] {item['titleEn']}: Live={item['live']} | Repo={item['repo']} — {item['summaryEn']}")
+    if data.get("publications"):
+        lines += ["", "## Publications & Preprints"]
+        for pub in data["publications"]:
+            lines.append(f"- {pub.get('titleEn') or pub.get('title')} ({pub.get('date', '')})")
+    if data.get("honors"):
+        lines += ["", "## Honors & Awards"]
+        for h in data["honors"]:
+            lines.append(f"- {h.get('titleEn') or h.get('title')} ({h.get('date', '')})")
     lines += ["", "## Planned Future Tracks"]
     for tr in data.get("plannedTracks", []):
         lines.append(f"- {tr['titleEn']}: {tr['descEn']}")
@@ -50,6 +59,12 @@ def main() -> int:
     data = json.loads((ROOT / "data" / "projects.json").read_text(encoding="utf-8"))
     projects = data.get("projects", [])
     assert len(projects) >= 5, f"Expected >= 5 projects, found {len(projects)}"
+
+    avatar_rel = data["profile"].get("avatar", "").lstrip("./")
+    assert avatar_rel and (ROOT / avatar_rel).exists(), f"Missing avatar asset: {avatar_rel}"
+
+    for key in ("publications", "experience", "honors", "plannedTracks"):
+        assert isinstance(data.get(key, []), list), f"'{key}' must be a JSON array"
 
     ids = set()
     for pr in projects:
@@ -77,10 +92,10 @@ def main() -> int:
             print("[ERROR] sitemap.xml is out of sync with data/projects.json. Run: python scripts/validate.py", file=sys.stderr)
             return 1
     else:
-        llms_path.write_text(llms_expected, encoding="utf-8")
-        sitemap_path.write_text(sitemap_expected, encoding="utf-8")
+        llms_path.write_text(llms_expected, encoding="utf-8", newline="\n")
+        sitemap_path.write_text(sitemap_expected, encoding="utf-8", newline="\n")
 
-    print(f"[OK] Validated {len(projects)} projects, favicon.svg, llms.txt, and sitemap.xml")
+    print(f"[OK] Validated {len(projects)} projects, avatar ({avatar_rel}), favicon.svg, llms.txt & sitemap.xml")
     return 0
 
 

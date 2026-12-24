@@ -24,13 +24,14 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.11'
-      - name: Validate data/projects.json, favicon.svg, llms.txt & sitemap.xml
+      - name: Validate data/projects.json, avatar, favicon.svg, llms.txt & sitemap.xml
         run: python scripts/validate.py --check
       - name: Stage static site bundle
         run: |
-          mkdir -p _site/data
+          mkdir -p _site/data _site/assets
           cp index.html styles.css app.js favicon.svg llms.txt sitemap.xml robots.txt .nojekyll _site/
           cp data/projects.json _site/data/
+          cp -r assets/* _site/assets/
       - if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v5
         with:
