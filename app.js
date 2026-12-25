@@ -31,7 +31,8 @@ const T = {
     heroEmailCopied: 'Email (copied)',
     code: 'Code',
     cert: 'Certificate',
-    email: 'Email',
+    emailGmail: 'Email (Gmail)',
+    emailQq: 'Email (QQ)',
     copy: 'copy',
     copied: 'copied',
   },
@@ -57,7 +58,8 @@ const T = {
     heroEmailCopied: '邮箱（已复制）',
     code: '仓库',
     cert: '证书',
-    email: '邮箱',
+    emailGmail: '邮箱 (Gmail)',
+    emailQq: '邮箱 (QQ)',
     copy: '复制',
     copied: '已复制',
   },
@@ -162,7 +164,8 @@ function render() {
     : `<h1>${esc(p.nameZh)}<span class="name-sub">${esc(p.name)}</span></h1>`;
 
   const contactRows = [
-    c.emailPrimary && ['primary-email', t('email'), c.emailPrimary, `mailto:${c.emailPrimary}`],
+    c.emailPrimary && ['primary-email', t('emailGmail'), c.emailPrimary, `mailto:${c.emailPrimary}`],
+    c.emailSecondary && ['', t('emailQq'), c.emailSecondary, `mailto:${c.emailSecondary}`],
     ['', 'GitHub', `github.com/${p.handle}`, p.githubUrl],
   ].filter(Boolean);
 
@@ -285,7 +288,7 @@ function render() {
 
 async function init() {
   applyTheme();
-  const res = await fetch('./data/projects.json?v=7');
+  const res = await fetch('./data/projects.json?v=8');
   data = await res.json();
   render();
 
