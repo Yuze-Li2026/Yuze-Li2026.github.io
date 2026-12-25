@@ -179,9 +179,8 @@ function render() {
   const bio = lang === 'en' ? p.bioEn : p.bioZh;
   const c = p.contacts || {};
 
-  const headingHtml = lang === 'en'
-    ? `<h1>${esc(p.name)}</h1>`
-    : `<h1>${esc(p.nameZh)}<span class="name-sub">${esc(p.name)}</span></h1>`;
+  const primaryName = lang === 'en' ? p.name : p.nameZh;
+  const altName = lang === 'en' ? p.nameZh : p.name;
 
   const contactRows = [
     c.emailPrimary && ['primary-email', t('emailGmail'), c.emailPrimary, `mailto:${c.emailPrimary}`],
@@ -191,14 +190,16 @@ function render() {
 
   document.getElementById('root').innerHTML = `
     <section id="about" class="masthead">
-      <div class="hero-body">
-        ${headingHtml}
-        <div class="bio-row">
-          <div class="bio">
-            ${bio.map((para) => `<p>${esc(para)}</p>`).join('')}
-          </div>
-          <a class="pill-btn primary" href="${esc(p.githubUrl)}" target="_blank" rel="noopener">GitHub ↗</a>
+      <div class="masthead-identity">
+        <h1>${esc(primaryName)}</h1>
+        <span class="name-alt">${esc(altName)}</span>
+      </div>
+      <div class="masthead-divider" aria-hidden="true"></div>
+      <div class="masthead-statement">
+        <div class="bio">
+          ${bio.map((para) => `<p>${esc(para)}</p>`).join('')}
         </div>
+        <a class="pill-btn primary" href="${esc(p.githubUrl)}" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
       <div class="portrait-frame">
         <img src="${esc(p.avatar)}" alt="${esc(p.name)}" />
@@ -301,7 +302,7 @@ function render() {
 
 async function init() {
   applyTheme();
-  const res = await fetch('./data/projects.json?v=10');
+  const res = await fetch('./data/projects.json?v=11');
   data = await res.json();
   render();
 

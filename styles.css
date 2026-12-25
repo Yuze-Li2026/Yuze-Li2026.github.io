@@ -138,53 +138,67 @@ a:hover { color: var(--accent-hover); }
   padding: 28px 24px 56px;
 }
 
-/* Clean Editorial Masthead (ultra-compact inline bio + GitHub pill) */
+/* Clean Editorial Masthead (3-part Swiss horizontal balance: Name | Bio+GitHub | Portrait) */
 .masthead {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: auto 1px minmax(0, 1fr) auto;
   gap: 24px;
   align-items: center;
   padding-bottom: 20px;
   border-bottom: 1px solid var(--rule);
 }
 
-.hero-body h1 {
+.masthead-identity {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.masthead-identity h1 {
   font-family: var(--font-serif);
   font-size: 31px;
   font-weight: 600;
   letter-spacing: -0.02em;
-  line-height: 1.15;
+  line-height: 1.08;
   margin: 0;
   color: var(--ink);
+  white-space: nowrap;
 }
 
-.hero-body .name-sub {
-  font-size: 16px;
+.masthead-identity .name-alt {
+  font-family: var(--font-serif);
+  font-size: 13.5px;
   font-weight: 400;
   color: var(--ink-3);
-  margin-left: 10px;
-  letter-spacing: 0;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
 }
 
-.bio-row {
+.masthead-divider {
+  width: 1px;
+  height: 46px;
+  background: var(--rule);
+}
+
+.masthead-statement {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px;
-  margin-top: 9px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
 }
 
 .bio {
-  font-size: 14.8px;
+  font-size: 14.5px;
   color: var(--ink-2);
-  line-height: 1.55;
+  line-height: 1.5;
 }
 .bio p { margin: 0; }
 
 .pill-btn {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 5px;
   height: 26px;
   padding: 0 11px;
   border-radius: 6px;
@@ -218,8 +232,8 @@ a:hover { color: var(--accent-hover); }
 }
 
 .portrait-frame {
-  width: 76px;
-  height: 94px;
+  width: 74px;
+  height: 92px;
   padding: 3px;
   border-radius: 8px;
   background: var(--surface);
@@ -670,9 +684,10 @@ a:hover { color: var(--accent-hover); }
   .nav { padding: 0 16px; }
   .nav-links { display: none; }
   .page { padding: 20px 16px 48px; }
-  .masthead { grid-template-columns: 1fr; gap: 16px; }
-  .portrait-frame { order: -1; width: 80px; height: 100px; }
-  .hero-body h1 { font-size: 27px; }
+  .masthead { grid-template-columns: 1fr; gap: 14px; }
+  .masthead-divider { display: none; }
+  .portrait-frame { order: -1; width: 72px; height: 90px; }
+  .masthead-identity h1 { font-size: 27px; }
   .showcase-row { grid-template-columns: 1fr; }
   .row-media { width: 100%; height: auto; aspect-ratio: 16 / 10; border-right: none; border-bottom: 1px solid var(--rule); }
   .row-top { flex-direction: column; gap: 2px; }
