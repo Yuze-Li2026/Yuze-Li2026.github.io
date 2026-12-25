@@ -31,11 +31,7 @@ const T = {
     heroEmailCopied: 'Email (copied)',
     code: 'Code',
     cert: 'Certificate',
-    emailGmail: 'Email (Gmail)',
-    emailQq: 'Email (QQ)',
-    wechat: 'WeChat',
-    qq: 'QQ',
-    phone: 'Phone',
+    email: 'Email',
     copy: 'copy',
     copied: 'copied',
   },
@@ -61,11 +57,7 @@ const T = {
     heroEmailCopied: '邮箱（已复制）',
     code: '仓库',
     cert: '证书',
-    emailGmail: '邮箱 (Gmail)',
-    emailQq: '邮箱 (QQ)',
-    wechat: '微信',
-    qq: 'QQ',
-    phone: '电话',
+    email: '邮箱',
     copy: '复制',
     copied: '已复制',
   },
@@ -170,12 +162,8 @@ function render() {
     : `<h1>${esc(p.nameZh)}<span class="name-sub">${esc(p.name)}</span></h1>`;
 
   const contactRows = [
-    c.emailPrimary && ['primary-email', t('emailGmail'), c.emailPrimary, `mailto:${c.emailPrimary}`],
-    c.emailSecondary && ['', t('emailQq'), c.emailSecondary, `mailto:${c.emailSecondary}`],
+    c.emailPrimary && ['primary-email', t('email'), c.emailPrimary, `mailto:${c.emailPrimary}`],
     ['', 'GitHub', `github.com/${p.handle}`, p.githubUrl],
-    c.wechat && ['', t('wechat'), c.wechat, null],
-    c.qq && ['', t('qq'), c.qq, null],
-    c.phone && ['', t('phone'), c.phone, null],
   ].filter(Boolean);
 
   document.getElementById('root').innerHTML = `
@@ -297,7 +285,7 @@ function render() {
 
 async function init() {
   applyTheme();
-  const res = await fetch('./data/projects.json?v=6');
+  const res = await fetch('./data/projects.json?v=7');
   data = await res.json();
   render();
 
