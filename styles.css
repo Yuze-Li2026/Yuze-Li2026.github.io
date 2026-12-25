@@ -198,6 +198,7 @@ a:focus-visible, button:focus-visible { outline: 1.5px solid var(--link); outlin
 
 /* Sections */
 .section {
+  scroll-margin-top: 24px;
   padding-top: 28px;
   margin-top: 28px;
   border-top: 1px solid var(--rule);

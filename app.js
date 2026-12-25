@@ -1,6 +1,13 @@
 const STORAGE_LANG = 'yl_lang_v4';
 const STORAGE_THEME = 'yl_theme_v4';
 
+function safeGet(key, fallback) {
+  try { return localStorage.getItem(key) || fallback; } catch { return fallback; }
+}
+function safeSet(key, value) {
+  try { localStorage.setItem(key, value); } catch {}
+}
+
 const T = {
   en: {
     navAbout: 'About',
@@ -65,19 +72,19 @@ const T = {
 };
 
 let data = null;
-let lang = localStorage.getItem(STORAGE_LANG) || 'en';
-let theme = localStorage.getItem(STORAGE_THEME) || 'dark';
+let lang = safeGet(STORAGE_LANG, 'en');
+let theme = safeGet(STORAGE_THEME, 'dark');
 
 const t = (k) => (T[lang] || T.en)[k] || k;
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 function applyTheme() {
   document.documentElement.setAttribute('data-theme', theme);
-  localStorage.setItem(STORAGE_THEME, theme);
+  safeSet(STORAGE_THEME, theme);
 }
 
 function applyLangChrome() {
-  localStorage.setItem(STORAGE_LANG, lang);
+  safeSet(STORAGE_LANG, lang);
   document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
   document.getElementById('lang-btn').textContent = lang === 'en' ? '中文' : 'EN';
   document.title = lang === 'en' ? data.profile.name : `${data.profile.nameZh} · ${data.profile.name}`;
@@ -290,9 +297,14 @@ function render() {
 
 async function init() {
   applyTheme();
-  const res = await fetch('./data/projects.json?v=5');
+  const res = await fetch('./data/projects.json?v=6');
   data = await res.json();
   render();
+
+  const certModal = document.getElementById('cert-modal');
+  certModal.addEventListener('click', (e) => {
+    if (e.target === certModal) certModal.close();
+  });
 
   document.getElementById('theme-btn').addEventListener('click', () => {
     theme = theme === 'dark' ? 'light' : 'dark';
