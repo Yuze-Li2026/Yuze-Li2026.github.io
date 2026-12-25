@@ -138,19 +138,19 @@ a:hover { color: var(--accent-hover); }
   padding: 28px 24px 56px;
 }
 
-/* Clean Editorial Masthead (no oversized card bloat) */
+/* Clean Editorial Masthead (ultra-compact inline bio + GitHub pill) */
 .masthead {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  gap: 28px;
+  gap: 24px;
   align-items: center;
-  padding-bottom: 24px;
+  padding-bottom: 20px;
   border-bottom: 1px solid var(--rule);
 }
 
 .hero-body h1 {
   font-family: var(--font-serif);
-  font-size: 32px;
+  font-size: 31px;
   font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1.15;
@@ -159,41 +159,41 @@ a:hover { color: var(--accent-hover); }
 }
 
 .hero-body .name-sub {
-  font-size: 16.5px;
+  font-size: 16px;
   font-weight: 400;
   color: var(--ink-3);
   margin-left: 10px;
   letter-spacing: 0;
 }
 
-.bio {
-  margin: 8px 0 0;
-  font-size: 14.8px;
-  color: var(--ink-2);
-  line-height: 1.6;
-}
-.bio p { margin: 0; }
-
-.hero-actions {
+.bio-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
-  margin-top: 16px;
+  gap: 12px;
+  margin-top: 9px;
 }
+
+.bio {
+  font-size: 14.8px;
+  color: var(--ink-2);
+  line-height: 1.55;
+}
+.bio p { margin: 0; }
 
 .pill-btn {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  height: 30px;
-  padding: 0 12px;
+  gap: 4px;
+  height: 26px;
+  padding: 0 11px;
   border-radius: 6px;
-  font-size: 12.8px;
+  font-size: 12.2px;
   font-weight: 500;
   border: 1px solid var(--rule);
   background: var(--surface);
   color: var(--ink);
+  white-space: nowrap;
 }
 .pill-btn:hover {
   border-color: var(--accent-border);
@@ -218,8 +218,8 @@ a:hover { color: var(--accent-hover); }
 }
 
 .portrait-frame {
-  width: 88px;
-  height: 110px;
+  width: 76px;
+  height: 94px;
   padding: 3px;
   border-radius: 8px;
   background: var(--surface);

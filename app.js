@@ -193,14 +193,11 @@ function render() {
     <section id="about" class="masthead">
       <div class="hero-body">
         ${headingHtml}
-        <div class="bio">
-          ${bio.map((para) => `<p>${esc(para)}</p>`).join('')}
-        </div>
-        <div class="hero-actions">
+        <div class="bio-row">
+          <div class="bio">
+            ${bio.map((para) => `<p>${esc(para)}</p>`).join('')}
+          </div>
           <a class="pill-btn primary" href="${esc(p.githubUrl)}" target="_blank" rel="noopener">GitHub ↗</a>
-          <a class="pill-btn" href="#contact" id="hero-email" data-email="${esc(c.emailPrimary || '')}">${t('heroEmail')}</a>
-          <a class="pill-btn" href="#study">${t('navStudy')}</a>
-          <a class="pill-btn" href="#projects">${t('navProjects')}</a>
         </div>
       </div>
       <div class="portrait-frame">
@@ -268,28 +265,6 @@ function render() {
       </div>
     </section>
   `;
-
-  const heroEmail = document.getElementById('hero-email');
-  if (heroEmail) {
-    heroEmail.addEventListener('click', (e) => {
-      e.preventDefault();
-      const target = document.getElementById('contact');
-      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      const cell = document.querySelector('[data-row="primary-email"]');
-      if (cell) {
-        cell.classList.remove('flash');
-        void cell.offsetWidth;
-        cell.classList.add('flash');
-      }
-      const addr = heroEmail.dataset.email;
-      if (addr && navigator.clipboard) {
-        navigator.clipboard.writeText(addr).then(() => {
-          heroEmail.textContent = t('heroEmailCopied');
-          setTimeout(() => { heroEmail.textContent = t('heroEmail'); }, 1800);
-        }).catch(() => {});
-      }
-    });
-  }
 
   document.querySelectorAll('[data-copy-self]').forEach((a) => {
     a.addEventListener('click', () => {
