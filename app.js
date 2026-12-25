@@ -189,57 +189,52 @@ function render() {
   ].filter(Boolean);
 
   document.getElementById('root').innerHTML = `
-    <section id="about" class="masthead">
-      <div class="masthead-left">
-        <div class="portrait-frame">
-          <img src="${esc(p.avatar)}" alt="${esc(p.name)}" />
-        </div>
-        <div class="masthead-identity">
-          <h1>${esc(primaryName)}</h1>
-          <span class="name-alt">${esc(altName)}</span>
-        </div>
-      </div>
-      <div class="masthead-statement">
-        <div class="bio">
-          ${bio.map((para) => `<p>${esc(para)}</p>`).join('')}
-        </div>
-        <a class="pill-btn primary" href="${esc(p.githubUrl)}" target="_blank" rel="noopener">GitHub ↗</a>
-      </div>
-    </section>
-
-    <section class="ledger-section" id="awards">
-      <div class="ledger-card">
-        ${(data.education || []).map((ed) => `
-          <div class="ledger-row" id="education">
-            <span class="ledger-kicker">${t('secEducation')}</span>
-            <div class="ledger-main">
-              <div class="ledger-title">${esc(lang === 'en' ? ed.schoolEn : ed.schoolZh)}</div>
-              <div class="ledger-detail">${esc(lang === 'en' ? ed.detailEn : ed.detailZh)}</div>
-            </div>
-            <span class="meta-tag">${esc(lang === 'en' ? ed.periodEn : ed.periodZh)}</span>
+    <section id="about" class="dossier-card">
+      <div class="dossier-top">
+        <div class="dossier-identity">
+          <div class="portrait-frame">
+            <img src="${esc(p.avatar)}" alt="${esc(p.name)}" />
           </div>
-        `).join('')}
-        ${(data.honors || []).map((h, i) => {
-          const title = lang === 'en' ? h.titleEn : h.titleZh;
-          const detail = lang === 'en' ? h.detailEn : h.detailZh;
-          return `<div class="ledger-row">
-            <span class="ledger-kicker">${i === 0 ? t('secAwards') : ''}</span>
-            <div class="ledger-main">
-              <div class="ledger-title">${esc(title)}</div>
-              ${detail ? `<div class="ledger-detail">${esc(detail)}</div>` : ''}
-              <div class="ledger-meta">
-                ${h.date ? `<span class="meta-tag">${esc(h.date)}</span>` : ''}
-                ${h.certificate ? `<button type="button" class="cert-link-btn" data-cert="${esc(h.certificate)}" data-cert-title="${esc(title)}">${t('cert')} ↗</button>` : ''}
-              </div>
+          <div class="dossier-bio-block">
+            <h1>${esc(primaryName)}<span class="name-alt">${esc(altName)}</span></h1>
+            <div class="bio">
+              ${bio.map((para) => `<p>${esc(para)}</p>`).join('')}
             </div>
-            ${h.certificate ? `
-              <button type="button" class="cert-thumb" data-cert="${esc(h.certificate)}" data-cert-title="${esc(title)}" aria-label="${esc(t('cert'))}">
-                <img src="${esc(h.certificate)}" alt="${esc(title)}" loading="lazy" />
-              </button>
-            ` : '<span></span>'}
-          </div>`;
-        }).join('')}
+            <a class="pill-btn primary" href="${esc(p.githubUrl)}" target="_blank" rel="noopener">GitHub ↗</a>
+          </div>
+        </div>
+        <div class="dossier-edu" id="education">
+          ${(data.education || []).map((ed) => `
+            <div class="dossier-edu-head">
+              <span class="ledger-kicker">${t('secEducation')}</span>
+              <span class="meta-tag">${esc(lang === 'en' ? ed.periodEn : ed.periodZh)}</span>
+            </div>
+            <div class="ledger-title">${esc(lang === 'en' ? ed.schoolEn : ed.schoolZh)}</div>
+            <div class="ledger-detail">${esc(lang === 'en' ? ed.detailEn : ed.detailZh)}</div>
+          `).join('')}
+        </div>
       </div>
+
+      ${(data.honors || []).map((h, i) => {
+        const title = lang === 'en' ? h.titleEn : h.titleZh;
+        const detail = lang === 'en' ? h.detailEn : h.detailZh;
+        return `<div class="ledger-row" id="${i === 0 ? 'awards' : ''}">
+          <span class="ledger-kicker">${i === 0 ? t('secAwards') : ''}</span>
+          <div class="ledger-main">
+            <div class="ledger-title">${esc(title)}</div>
+            ${detail ? `<div class="ledger-detail">${esc(detail)}</div>` : ''}
+            <div class="ledger-meta">
+              ${h.date ? `<span class="meta-tag">${esc(h.date)}</span>` : ''}
+              ${h.certificate ? `<button type="button" class="cert-link-btn" data-cert="${esc(h.certificate)}" data-cert-title="${esc(title)}">${t('cert')} ↗</button>` : ''}
+            </div>
+          </div>
+          ${h.certificate ? `
+            <button type="button" class="cert-thumb" data-cert="${esc(h.certificate)}" data-cert-title="${esc(title)}" aria-label="${esc(t('cert'))}">
+              <img src="${esc(h.certificate)}" alt="${esc(title)}" loading="lazy" />
+            </button>
+          ` : '<span></span>'}
+        </div>`;
+      }).join('')}
     </section>
 
     ${renderSimpleListSection('publications', t('secPubs'), data.publications)}
@@ -303,7 +298,7 @@ function render() {
 
 async function init() {
   applyTheme();
-  const res = await fetch('./data/projects.json?v=11');
+  const res = await fetch('./data/projects.json?v=12');
   data = await res.json();
   render();
 
