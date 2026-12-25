@@ -188,51 +188,54 @@ function render() {
     ['', 'GitHub', `github.com/${p.handle}`, p.githubUrl],
   ].filter(Boolean);
 
+  const ed = (data.education || [])[0];
+
   document.getElementById('root').innerHTML = `
     <section id="about" class="dossier-card">
-      <div class="dossier-top">
-        <div class="dossier-identity">
-          <div class="portrait-frame">
-            <img src="${esc(p.avatar)}" alt="${esc(p.name)}" />
-          </div>
-          <div class="dossier-bio-row">
-            <div class="dossier-name-stack">
-              <h1>${esc(primaryName)}</h1>
-              <span class="name-alt">${esc(altName)}</span>
-            </div>
-            <a class="pill-btn primary" href="${esc(p.githubUrl)}" target="_blank" rel="noopener">GitHub ↗</a>
-          </div>
+      <div class="dossier-row dossier-head">
+        <div class="portrait-frame">
+          <img src="${esc(p.avatar)}" alt="${esc(p.name)}" />
         </div>
-        <div class="dossier-edu" id="education">
-          ${(data.education || []).map((ed) => `
-            <div class="dossier-edu-head">
-              <span class="ledger-kicker">${t('secEducation')}</span>
+        <div class="dossier-main" id="education">
+          <div class="dossier-name-line">
+            <h1>${esc(primaryName)}</h1>
+            <span class="name-alt">${esc(altName)}</span>
+          </div>
+          ${ed ? `
+            <div class="dossier-edu-line">
+              <span class="edu-school">${esc(lang === 'en' ? ed.schoolEn : ed.schoolZh)}</span>
               <span class="meta-tag">${esc(lang === 'en' ? ed.periodEn : ed.periodZh)}</span>
             </div>
-            <div class="ledger-title">${esc(lang === 'en' ? ed.schoolEn : ed.schoolZh)}</div>
             <div class="ledger-detail">${esc(lang === 'en' ? ed.detailEn : ed.detailZh)}</div>
-          `).join('')}
+          ` : ''}
+        </div>
+        <div class="dossier-side">
+          <a class="pill-btn primary" href="${esc(p.githubUrl)}" target="_blank" rel="noopener">GitHub ↗</a>
         </div>
       </div>
 
       ${(data.honors || []).map((h, i) => {
         const title = lang === 'en' ? h.titleEn : h.titleZh;
         const detail = lang === 'en' ? h.detailEn : h.detailZh;
-        return `<div class="ledger-row" id="${i === 0 ? 'awards' : ''}">
-          <span class="ledger-kicker">${i === 0 ? t('secAwards') : ''}</span>
-          <div class="ledger-main">
+        return `<div class="dossier-row dossier-award" id="${i === 0 ? 'awards' : ''}">
+          <div class="award-rail">
+            <span class="ledger-kicker">${i === 0 ? t('secAwards') : ''}</span>
+            ${h.date ? `<span class="rail-date">${esc(h.date)}</span>` : ''}
+          </div>
+          <div class="dossier-main">
             <div class="ledger-title">${esc(title)}</div>
-            ${detail ? `<div class="ledger-detail">${esc(detail)}</div>` : ''}
-            <div class="ledger-meta">
-              ${h.date ? `<span class="meta-tag">${esc(h.date)}</span>` : ''}
+            <div class="award-sub-line">
+              ${detail ? `<span class="ledger-detail">${esc(detail)}</span>` : ''}
               ${h.certificate ? `<button type="button" class="cert-link-btn" data-cert="${esc(h.certificate)}" data-cert-title="${esc(title)}">${t('cert')} ↗</button>` : ''}
             </div>
           </div>
-          ${h.certificate ? `
-            <button type="button" class="cert-thumb" data-cert="${esc(h.certificate)}" data-cert-title="${esc(title)}" aria-label="${esc(t('cert'))}">
-              <img src="${esc(h.certificate)}" alt="${esc(title)}" loading="lazy" />
-            </button>
-          ` : '<span></span>'}
+          <div class="dossier-side">
+            ${h.certificate ? `
+              <button type="button" class="cert-thumb" data-cert="${esc(h.certificate)}" data-cert-title="${esc(title)}" aria-label="${esc(t('cert'))}">
+                <img src="${esc(h.certificate)}" alt="${esc(title)}" loading="lazy" />
+              </button>
+            ` : ''}
+          </div>
         </div>`;
       }).join('')}
     </section>

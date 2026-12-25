@@ -138,7 +138,7 @@ a:hover { color: var(--accent-hover); }
   padding: 28px 24px 56px;
 }
 
-/* Unified Profile Dossier Card (Identity + Education + Awards — zero void, balanced proportion) */
+/* Unified Profile Dossier Card — single strict 3-axis Swiss grid (82px rail | fluid main | right anchor) */
 .dossier-card {
   background: var(--surface);
   border: 1px solid var(--rule);
@@ -148,81 +148,108 @@ a:hover { color: var(--accent-hover); }
   scroll-margin-top: 64px;
 }
 
-.dossier-top {
+.dossier-row {
   display: grid;
-  grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
+  grid-template-columns: 82px minmax(0, 1fr) auto;
+  gap: 22px;
   align-items: center;
+  padding: 20px 24px;
 }
 
-.dossier-identity {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  padding: 20px 22px;
+.dossier-award {
+  padding: 15px 24px;
+  border-top: 1px solid var(--rule);
+  scroll-margin-top: 64px;
+}
+
+.dossier-main {
   min-width: 0;
 }
 
-.dossier-bio-row {
-  flex: 1;
+.dossier-name-line {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 20px;
-  min-width: 0;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
 }
 
-.dossier-name-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-}
-
-.dossier-name-stack h1 {
+.dossier-name-line h1 {
   font-family: var(--font-serif);
   font-size: 30px;
   font-weight: 600;
   letter-spacing: -0.02em;
-  line-height: 1.08;
+  line-height: 1.1;
   margin: 0;
   color: var(--ink);
-  white-space: nowrap;
 }
 
-.dossier-name-stack .name-alt {
+.dossier-name-line .name-alt {
   font-family: var(--font-serif);
-  font-size: 13.5px;
+  font-size: 15px;
   font-weight: 400;
   color: var(--ink-3);
-  letter-spacing: 0.02em;
-  line-height: 1.25;
+  letter-spacing: 0.01em;
 }
 
-.dossier-edu {
-  padding: 20px 22px;
-  border-left: 1px solid var(--rule);
-  align-self: stretch;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  min-width: 0;
-}
-
-.dossier-edu-head {
+.dossier-edu-line {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: 8px;
-  margin-bottom: 6px;
+  flex-wrap: wrap;
+  margin-top: 9px;
+}
+
+.edu-school {
+  font-size: 14.2px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.35;
+}
+
+.dossier-side {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-shrink: 0;
+}
+.dossier-head .dossier-side {
+  align-self: start;
+  padding-top: 3px;
+}
+
+.award-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  align-self: start;
+  padding-top: 2px;
+}
+
+.rail-date {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-3);
+}
+
+.award-sub-line {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin-top: 3px;
+}
+.award-sub-line .ledger-detail {
+  margin-top: 0;
 }
 
 .pill-btn {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  height: 26px;
-  padding: 0 11px;
+  height: 28px;
+  padding: 0 12px;
   border-radius: 6px;
-  font-size: 12px;
+  font-size: 12.2px;
   font-weight: 500;
   border: 1px solid var(--rule);
   background: var(--surface);
@@ -252,8 +279,8 @@ a:hover { color: var(--accent-hover); }
 }
 
 .portrait-frame {
-  width: 76px;
-  height: 94px;
+  width: 82px;
+  height: 100px;
   padding: 3px;
   border-radius: 8px;
   background: var(--bg);
@@ -267,17 +294,6 @@ a:hover { color: var(--accent-hover); }
   object-position: center 20%;
   border-radius: 5px;
   display: block;
-}
-
-/* Awards Row inside Dossier Card */
-.ledger-row {
-  display: grid;
-  grid-template-columns: 82px minmax(0, 1fr) auto;
-  gap: 16px;
-  align-items: center;
-  padding: 14px 22px;
-  border-top: 1px solid var(--rule);
-  scroll-margin-top: 64px;
 }
 
 .ledger-kicker {
@@ -680,23 +696,20 @@ a:hover { color: var(--accent-hover); }
 }
 
 @media (max-width: 760px) {
-  .dossier-top { grid-template-columns: 1fr; }
-  .dossier-edu { border-left: none; border-top: 1px solid var(--rule); }
   .contact-plate { grid-template-columns: 1fr; gap: 8px; }
   .contact-val { white-space: normal; word-break: break-all; }
-  .ledger-row { grid-template-columns: 1fr auto; gap: 8px 12px; }
-  .ledger-kicker { grid-column: 1 / -1; padding-top: 0; }
 }
 
 @media (max-width: 640px) {
   .nav { padding: 0 16px; }
   .nav-links { display: none; }
   .page { padding: 20px 16px 48px; }
-  .dossier-identity { padding: 16px 18px; gap: 14px; }
-  .dossier-edu, .ledger-row { padding: 14px 18px; }
+  .dossier-row { grid-template-columns: 68px minmax(0, 1fr); gap: 14px; padding: 16px 18px; }
+  .dossier-head .dossier-side { grid-column: 1 / -1; justify-content: flex-start; padding-top: 0; }
+  .dossier-award { grid-template-columns: minmax(0, 1fr) auto; }
+  .award-rail { grid-column: 1 / -1; flex-direction: row; align-items: baseline; gap: 10px; }
   .portrait-frame { width: 68px; height: 84px; }
-  .dossier-name-stack h1 { font-size: 25px; }
-  .dossier-bio-row { justify-content: flex-start; gap: 14px; }
+  .dossier-name-line h1 { font-size: 25px; }
   .showcase-row { grid-template-columns: 1fr; }
   .row-media { width: 100%; height: auto; aspect-ratio: 16 / 10; border-right: none; border-bottom: 1px solid var(--rule); }
   .row-top { flex-direction: column; gap: 2px; }
