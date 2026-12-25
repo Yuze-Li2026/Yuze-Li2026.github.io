@@ -195,10 +195,10 @@ function render() {
           <div class="portrait-frame">
             <img src="${esc(p.avatar)}" alt="${esc(p.name)}" />
           </div>
-          <div class="dossier-bio-block">
-            <h1>${esc(primaryName)}<span class="name-alt">${esc(altName)}</span></h1>
-            <div class="bio">
-              ${bio.map((para) => `<p>${esc(para)}</p>`).join('')}
+          <div class="dossier-bio-row">
+            <div class="dossier-name-stack">
+              <h1>${esc(primaryName)}</h1>
+              <span class="name-alt">${esc(altName)}</span>
             </div>
             <a class="pill-btn primary" href="${esc(p.githubUrl)}" target="_blank" rel="noopener">GitHub ↗</a>
           </div>
