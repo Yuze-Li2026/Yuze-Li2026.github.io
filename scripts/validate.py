@@ -78,6 +78,9 @@ def main() -> int:
     for pr in proj_items + study_items:
         for req in ("id", "titleEn", "titleZh", "summaryEn", "summaryZh"):
             assert pr.get(req), f"Entry missing required field '{req}': {pr}"
+        prev = pr.get("preview", "").lstrip("./")
+        if prev:
+            assert (ROOT / prev).exists(), f"Missing preview asset: {prev}"
         assert pr["id"] not in ids, f"Duplicate id: {pr['id']}"
         ids.add(pr["id"])
 

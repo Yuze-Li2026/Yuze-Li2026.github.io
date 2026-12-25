@@ -67,6 +67,8 @@ def append_entry(section: str, args: argparse.Namespace) -> None:
         "summaryEn": args.summary_en,
         "summaryZh": args.summary_zh or args.summary_en,
     }
+    if getattr(args, "preview", ""):
+        item["preview"] = args.preview
     items.append(item)
     save_and_validate(data)
     print(f"[manage] Added '{args.id}' to '{section}' and re-synced llms.txt & sitemap.xml")
@@ -104,6 +106,7 @@ def main() -> int:
         p.add_argument("--sub-title", default="")
         p.add_argument("--metric", default="")
         p.add_argument("--accent", default="#1b3b6f")
+        p.add_argument("--preview", default="")
         p.set_defaults(handler=lambda a, s=section: append_entry(s, a))
 
     for cmd, section in (
