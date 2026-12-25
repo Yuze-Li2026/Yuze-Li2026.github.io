@@ -30,7 +30,7 @@ const T = {
     heroEmail: 'Email',
     heroEmailCopied: 'Copied Gmail',
     code: 'GitHub',
-    cert: 'View Certificate',
+    cert: 'Certificate',
     emailGmail: 'Email (Gmail)',
     emailQq: 'Email (QQ)',
     copy: 'copy',
@@ -103,7 +103,7 @@ function renderNav() {
     .join('');
 }
 
-function renderShowcaseCard(item, idx) {
+function renderShowcaseRow(item, idx) {
   const title = lang === 'en' ? item.titleEn : item.titleZh;
   const summary = lang === 'en' ? item.summaryEn : item.summaryZh;
   const liveLabel = lang === 'en' ? (item.liveLabelEn || 'Open') : (item.liveLabelZh || '在线浏览');
@@ -112,20 +112,22 @@ function renderShowcaseCard(item, idx) {
   const metric = item.metricShort || '';
   const targetUrl = item.live || item.repo || '#';
 
-  return `<article class="showcase-card">
+  return `<article class="showcase-row">
     ${item.preview ? `
-      <a class="card-media" href="${esc(targetUrl)}" target="_blank" rel="noopener" aria-label="${esc(title)}">
+      <a class="row-media" href="${esc(targetUrl)}" target="_blank" rel="noopener" aria-label="${esc(title)}">
         <img src="${esc(item.preview)}" alt="${esc(title)}" loading="lazy" />
       </a>
     ` : ''}
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="card-glyph">${esc(glyph)}</span>
-        ${metric ? `<span>${esc(metric)}</span>` : ''}
+    <div class="row-body">
+      <div class="row-top">
+        <div class="row-title-group">
+          <span class="row-glyph">${esc(glyph)}</span>
+          <h3 class="row-title">${esc(title)}</h3>
+        </div>
+        ${metric ? `<span class="row-metric">${esc(metric)}</span>` : ''}
       </div>
-      <h3 class="card-title">${esc(title)}</h3>
-      <p class="card-desc">${esc(summary)}</p>
-      <div class="card-actions">
+      <p class="row-desc">${esc(summary)}</p>
+      <div class="row-actions">
         ${item.live ? `<a class="card-btn accent" href="${esc(item.live)}" target="_blank" rel="noopener">${esc(liveLabel)} ↗</a>` : ''}
         ${item.repo ? `<a class="card-btn" href="${esc(item.repo)}" target="_blank" rel="noopener">${t('code')}</a>` : ''}
       </div>
@@ -141,7 +143,7 @@ function renderShowcaseSection(id, heading, items, emptyText = '') {
       ${items && items.length ? `<span class="section-count">${items.length}</span>` : ''}
     </div>
     ${items && items.length
-      ? `<div class="showcase-grid">${items.map((item, idx) => renderShowcaseCard(item, idx)).join('')}</div>`
+      ? `<div class="showcase-list">${items.map((item, idx) => renderShowcaseRow(item, idx)).join('')}</div>`
       : `<div class="empty-slot">${esc(emptyText)}</div>`}
   </section>`;
 }
@@ -153,14 +155,16 @@ function renderSimpleListSection(id, heading, items) {
       <h2>${esc(heading)}</h2>
       <span class="section-count">${items.length}</span>
     </div>
-    <div class="info-card">
+    <div class="simple-list">
       ${items.map((it) => {
         const title = lang === 'en' ? (it.titleEn || it.title) : (it.titleZh || it.title);
         const detail = lang === 'en' ? (it.detailEn || it.detailZh || '') : (it.detailZh || it.detailEn || '');
-        return `<div class="cv-item">
-          ${it.date ? `<span class="cv-badge">${esc(it.date)}</span>` : ''}
-          <div class="cv-title">${it.url ? `<a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(title)} ↗</a>` : esc(title)}</div>
-          ${detail ? `<div class="cv-detail">${esc(detail)}</div>` : ''}
+        return `<div class="simple-item">
+          <span class="simple-date">${esc(it.date || '')}</span>
+          <div>
+            <div class="ledger-title">${it.url ? `<a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(title)} ↗</a>` : esc(title)}</div>
+            ${detail ? `<div class="ledger-detail">${esc(detail)}</div>` : ''}
+          </div>
         </div>`;
       }).join('')}
     </div>
@@ -186,7 +190,7 @@ function render() {
   ].filter(Boolean);
 
   document.getElementById('root').innerHTML = `
-    <section id="about" class="hero-plate">
+    <section id="about" class="masthead">
       <div class="hero-body">
         ${headingHtml}
         <div class="bio">
@@ -204,41 +208,40 @@ function render() {
       </div>
     </section>
 
-    <div class="info-row">
-      <section class="info-card" id="education">
-        <h2 class="card-kicker">${t('secEducation')}</h2>
+    <section class="ledger-section" id="awards">
+      <div class="ledger-card">
         ${(data.education || []).map((ed) => `
-          <div class="cv-item">
-            <span class="cv-badge">${esc(lang === 'en' ? ed.periodEn : ed.periodZh)}</span>
-            <div class="cv-title">${esc(lang === 'en' ? ed.schoolEn : ed.schoolZh)}</div>
-            <div class="cv-detail">${esc(lang === 'en' ? ed.detailEn : ed.detailZh)}</div>
+          <div class="ledger-row" id="education">
+            <span class="ledger-kicker">${t('secEducation')}</span>
+            <div class="ledger-main">
+              <div class="ledger-title">${esc(lang === 'en' ? ed.schoolEn : ed.schoolZh)}</div>
+              <div class="ledger-detail">${esc(lang === 'en' ? ed.detailEn : ed.detailZh)}</div>
+            </div>
+            <span class="meta-tag">${esc(lang === 'en' ? ed.periodEn : ed.periodZh)}</span>
           </div>
         `).join('')}
-      </section>
-
-      <section class="info-card" id="awards">
-        <h2 class="card-kicker">${t('secAwards')}</h2>
-        ${(data.honors || []).map((h) => {
+        ${(data.honors || []).map((h, i) => {
           const title = lang === 'en' ? h.titleEn : h.titleZh;
           const detail = lang === 'en' ? h.detailEn : h.detailZh;
-          return `<div class="cv-item">
-            <div class="${h.certificate ? 'award-layout' : ''}">
-              <div>
-                ${h.date ? `<span class="cv-badge">${esc(h.date)}</span>` : ''}
-                <div class="cv-title">${esc(title)}</div>
-                ${detail ? `<div class="cv-detail">${esc(detail)}</div>` : ''}
+          return `<div class="ledger-row">
+            <span class="ledger-kicker">${i === 0 ? t('secAwards') : ''}</span>
+            <div class="ledger-main">
+              <div class="ledger-title">${esc(title)}</div>
+              ${detail ? `<div class="ledger-detail">${esc(detail)}</div>` : ''}
+              <div class="ledger-meta">
+                ${h.date ? `<span class="meta-tag">${esc(h.date)}</span>` : ''}
                 ${h.certificate ? `<button type="button" class="cert-link-btn" data-cert="${esc(h.certificate)}" data-cert-title="${esc(title)}">${t('cert')} ↗</button>` : ''}
               </div>
-              ${h.certificate ? `
-                <button type="button" class="cert-thumb" data-cert="${esc(h.certificate)}" data-cert-title="${esc(title)}" aria-label="${esc(t('cert'))}">
-                  <img src="${esc(h.certificate)}" alt="${esc(title)}" loading="lazy" />
-                </button>
-              ` : ''}
             </div>
+            ${h.certificate ? `
+              <button type="button" class="cert-thumb" data-cert="${esc(h.certificate)}" data-cert-title="${esc(title)}" aria-label="${esc(t('cert'))}">
+                <img src="${esc(h.certificate)}" alt="${esc(title)}" loading="lazy" />
+              </button>
+            ` : '<span></span>'}
           </div>`;
         }).join('')}
-      </section>
-    </div>
+      </div>
+    </section>
 
     ${renderSimpleListSection('publications', t('secPubs'), data.publications)}
     ${renderSimpleListSection('experience', t('secExp'), data.experience)}
@@ -323,7 +326,7 @@ function render() {
 
 async function init() {
   applyTheme();
-  const res = await fetch('./data/projects.json?v=9');
+  const res = await fetch('./data/projects.json?v=10');
   data = await res.json();
   render();
 
