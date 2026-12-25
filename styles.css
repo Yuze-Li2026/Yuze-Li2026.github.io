@@ -150,9 +150,9 @@ a:hover { color: var(--accent-hover); }
 
 .dossier-top {
   display: grid;
-  grid-template-columns: 304px minmax(0, 1fr);
+  grid-template-columns: 1fr 1fr;
   align-items: center;
-  padding: 18px 24px;
+  padding: 20px 24px;
 }
 
 .dossier-identity {
@@ -167,9 +167,9 @@ a:hover { color: var(--accent-hover); }
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 11px;
+  gap: 18px;
   min-width: 0;
-  padding: 0 12px;
+  padding: 0 16px;
 }
 
 .dossier-name-stack {
@@ -177,16 +177,16 @@ a:hover { color: var(--accent-hover); }
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 2px;
+  gap: 3px;
   min-width: 0;
 }
 
 .dossier-name-stack h1 {
   font-family: var(--font-serif);
-  font-size: 26px;
+  font-size: 30px;
   font-weight: 600;
   letter-spacing: -0.02em;
-  line-height: 1.1;
+  line-height: 1.08;
   margin: 0;
   color: var(--ink);
   white-space: nowrap;
@@ -194,24 +194,30 @@ a:hover { color: var(--accent-hover); }
 
 .dossier-name-stack .name-alt {
   font-family: var(--font-serif);
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 400;
   color: var(--ink-3);
-  letter-spacing: 0.01em;
+  letter-spacing: 0.02em;
   line-height: 1.2;
+}
+
+.dossier-bio-row .pill-btn {
+  height: 31px;
+  padding: 0 14px;
+  font-size: 12.6px;
 }
 
 .dossier-edu {
   border-left: 1px solid var(--rule);
-  padding: 0 0 0 22px;
+  padding: 2px 0 2px 26px;
   min-width: 0;
 }
 
 .dossier-edu-head {
   display: flex;
   align-items: center;
-  justify-content: flex-start;
-  gap: 8px;
+  justify-content: space-between;
+  gap: 12px;
 }
 .dossier-edu-head .ledger-kicker {
   align-self: center;
@@ -219,16 +225,17 @@ a:hover { color: var(--accent-hover); }
 }
 
 .edu-school {
-  font-size: 14.4px;
+  font-size: 15.5px;
   font-weight: 600;
   color: var(--ink);
-  line-height: 1.3;
-  margin-top: 4px;
+  line-height: 1.35;
+  margin-top: 7px;
 }
 
 .dossier-edu .ledger-detail {
-  margin-top: 1px;
-  line-height: 1.42;
+  margin-top: 2px;
+  font-size: 13.2px;
+  line-height: 1.45;
 }
 
 .dossier-row {
