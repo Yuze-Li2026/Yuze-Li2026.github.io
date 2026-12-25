@@ -138,14 +138,21 @@ a:hover { color: var(--accent-hover); }
   padding: 28px 24px 56px;
 }
 
-/* Clean Editorial Masthead (3-part Swiss horizontal balance: Name | Bio+GitHub | Portrait) */
+/* Clean Editorial Masthead (Balanced Left Identity+Portrait ↔ Right Statement+GitHub) */
 .masthead {
-  display: grid;
-  grid-template-columns: auto 1px minmax(0, 1fr) auto;
-  gap: 24px;
+  display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: 24px;
   padding-bottom: 20px;
   border-bottom: 1px solid var(--rule);
+}
+
+.masthead-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
 }
 
 .masthead-identity {
@@ -156,7 +163,7 @@ a:hover { color: var(--accent-hover); }
 
 .masthead-identity h1 {
   font-family: var(--font-serif);
-  font-size: 31px;
+  font-size: 30px;
   font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1.08;
@@ -171,19 +178,14 @@ a:hover { color: var(--accent-hover); }
   font-weight: 400;
   color: var(--ink-3);
   letter-spacing: 0.02em;
-  line-height: 1.2;
-}
-
-.masthead-divider {
-  width: 1px;
-  height: 46px;
-  background: var(--rule);
+  line-height: 1.25;
 }
 
 .masthead-statement {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: flex-end;
+  text-align: right;
   gap: 8px;
   min-width: 0;
 }
@@ -684,10 +686,10 @@ a:hover { color: var(--accent-hover); }
   .nav { padding: 0 16px; }
   .nav-links { display: none; }
   .page { padding: 20px 16px 48px; }
-  .masthead { grid-template-columns: 1fr; gap: 14px; }
-  .masthead-divider { display: none; }
-  .portrait-frame { order: -1; width: 72px; height: 90px; }
-  .masthead-identity h1 { font-size: 27px; }
+  .masthead { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .masthead-statement { align-items: flex-start; text-align: left; }
+  .portrait-frame { width: 68px; height: 84px; }
+  .masthead-identity h1 { font-size: 26px; }
   .showcase-row { grid-template-columns: 1fr; }
   .row-media { width: 100%; height: auto; aspect-ratio: 16 / 10; border-right: none; border-bottom: 1px solid var(--rule); }
   .row-top { flex-direction: column; gap: 2px; }

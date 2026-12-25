@@ -190,19 +190,20 @@ function render() {
 
   document.getElementById('root').innerHTML = `
     <section id="about" class="masthead">
-      <div class="masthead-identity">
-        <h1>${esc(primaryName)}</h1>
-        <span class="name-alt">${esc(altName)}</span>
+      <div class="masthead-left">
+        <div class="portrait-frame">
+          <img src="${esc(p.avatar)}" alt="${esc(p.name)}" />
+        </div>
+        <div class="masthead-identity">
+          <h1>${esc(primaryName)}</h1>
+          <span class="name-alt">${esc(altName)}</span>
+        </div>
       </div>
-      <div class="masthead-divider" aria-hidden="true"></div>
       <div class="masthead-statement">
         <div class="bio">
           ${bio.map((para) => `<p>${esc(para)}</p>`).join('')}
         </div>
         <a class="pill-btn primary" href="${esc(p.githubUrl)}" target="_blank" rel="noopener">GitHub ↗</a>
-      </div>
-      <div class="portrait-frame">
-        <img src="${esc(p.avatar)}" alt="${esc(p.name)}" />
       </div>
     </section>
 
