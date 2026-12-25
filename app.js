@@ -192,26 +192,29 @@ function render() {
 
   document.getElementById('root').innerHTML = `
     <section id="about" class="dossier-card">
-      <div class="dossier-row dossier-head">
-        <div class="portrait-frame">
-          <img src="${esc(p.avatar)}" alt="${esc(p.name)}" />
-        </div>
-        <div class="dossier-main" id="education">
-          <div class="dossier-name-line">
-            <h1>${esc(primaryName)}</h1>
-            <span class="name-alt">${esc(altName)}</span>
+      <div class="dossier-top">
+        <div class="dossier-identity">
+          <div class="portrait-frame">
+            <img src="${esc(p.avatar)}" alt="${esc(p.name)}" />
           </div>
-          ${ed ? `
-            <div class="dossier-edu-line">
-              <span class="edu-school">${esc(lang === 'en' ? ed.schoolEn : ed.schoolZh)}</span>
+          <div class="dossier-bio-row">
+            <div class="dossier-name-stack">
+              <h1>${esc(primaryName)}</h1>
+              <span class="name-alt">${esc(altName)}</span>
+            </div>
+            <a class="pill-btn primary" href="${esc(p.githubUrl)}" target="_blank" rel="noopener">GitHub ↗</a>
+          </div>
+        </div>
+        ${ed ? `
+          <div class="dossier-edu" id="education">
+            <div class="dossier-edu-head">
+              <span class="ledger-kicker">${t('secEducation')}</span>
               <span class="meta-tag">${esc(lang === 'en' ? ed.periodEn : ed.periodZh)}</span>
             </div>
+            <div class="edu-school">${esc(lang === 'en' ? ed.schoolEn : ed.schoolZh)}</div>
             <div class="ledger-detail">${esc(lang === 'en' ? ed.detailEn : ed.detailZh)}</div>
-          ` : ''}
-        </div>
-        <div class="dossier-side">
-          <a class="pill-btn primary" href="${esc(p.githubUrl)}" target="_blank" rel="noopener">GitHub ↗</a>
-        </div>
+          </div>
+        ` : ''}
       </div>
 
       ${(data.honors || []).map((h, i) => {
