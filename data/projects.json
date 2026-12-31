@@ -12,12 +12,22 @@
     "degreeEn": "Undergraduate in Software Engineering",
     "degreeZh": "软件工程（本科）",
     "bioEn": [
-      "I am an undergraduate student interested in machine learning systems, algorithms and mathematical foundations of computing."
+      "I am building foundations in mathematics, algorithms and software systems, with an interest in how machine learning models become reliable, efficient implementations."
     ],
     "bioZh": [
-      "我是一名软件工程本科生，关注机器学习系统、算法与计算机科学的数学基础。"
+      "我正在学习机器学习系统所需的数学、算法与软件系统基础，关注如何将理论转化为可验证、可复现的实现。"
     ],
-    "contacts": {}
+    "contacts": {},
+    "interestsEn": [
+      "Machine learning systems",
+      "Algorithms",
+      "Mathematical foundations"
+    ],
+    "interestsZh": [
+      "机器学习系统",
+      "算法",
+      "计算机科学数学基础"
+    ]
   },
   "education": [
     {
@@ -90,18 +100,8 @@
   "writing": [],
   "publications": [],
   "experience": [],
-  "honors": [
-    {
-      "date": "2026.11",
-      "titleEn": "Excellence Award, CAET \"AI + Education\" Innovative Application Skills Competition",
-      "titleZh": "中国教育技术协会（CAET）“AI+教育”创新应用技能大赛 · 优秀奖",
-      "detailEn": "Team Lead · AI Infra Lab (Collegiate AI Innovation Track)",
-      "detailZh": "团队负责人 · 作品《AI Infra Lab》（大学生 AI 创新创业组 AI Agent 赛道）",
-      "certificate": "./assets/cert-caet-2026.jpg",
-      "publish": false
-    }
-  ],
-  "learningDisclosureEn": "These are AI-assisted educational resources, not a portfolio of independently completed projects or original research. AI tools assist with preparation, organization, code and review. Consult each repository for its primary references, validation status and limitations.",
-  "learningDisclosureZh": "这些仓库是 AI 辅助建设的学习资料，不代表独立完成的作品或原创科研成果。AI 工具参与资料整理、代码与审查；具体依据、验证状态及局限请参阅各仓库。",
+  "honors": [],
+  "learningDisclosureEn": "AI-assisted educational resources, not independently completed projects or original research. Each repository documents its sources, verification status and limitations.",
+  "learningDisclosureZh": "这些仓库是 AI 辅助建设的学习资料，而非独立作品或原创科研成果；具体来源、验证状态及局限见各仓库。",
   "curriculumUrl": "https://github.com/Yuze-Li2026/Yuze-Li2026/blob/main/LEARNING_PATH.md"
 }
