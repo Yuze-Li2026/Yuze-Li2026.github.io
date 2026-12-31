@@ -93,6 +93,8 @@ def validate_manifest(data: dict) -> None:
                 https(item["evidence"])
             elif not item.get("repo"):
                 raise ValueError("Learning resources require a source repository")
+            if item.get("preview"):
+                asset(item["preview"])
             for link in ("repo", "live"):
                 if item.get(link):
                     https(item[link])
