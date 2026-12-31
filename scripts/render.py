@@ -119,7 +119,7 @@ def render_language(data, zh=False):
         f'<div class="interest-block"><h2>{interest_label}</h2><ul class="interests">{tags}</ul></div>',
         f'<div class="hero-actions">{cta_link}<a class="secondary-link" href="{https(p["githubUrl"])}">GitHub <span aria-hidden="true">↗</span></a></div>',
         '</div>',
-        f'<figure class="portrait"><img src="{e(p["avatar"])}" alt="{e(name)}" width="204" height="246"><figcaption>{e(name)} <span>·</span> {e(edu["school" + s] if edu else affiliation)}</figcaption></figure>',
+        f'<figure class="portrait"><img src="{e(p["avatar"])}" alt="{e(name)}" width="204" height="238"></figure>',
         '</section>',
     ]
     if data.get("projects"):
