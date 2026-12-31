@@ -2,8 +2,9 @@
 import { spawn, spawnSync } from 'node:child_process';
 import { mkdtemp, readFile, writeFile, mkdir, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { join, resolve } from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { join, resolve, dirname, extname } from 'node:path';
+import { createServer } from 'node:http';
+
 import assert from 'node:assert/strict';
 
 const browser = ['google-chrome', 'chromium', 'chromium-browser']
@@ -12,6 +13,19 @@ if (!browser) throw new Error('No installed Chromium-compatible browser');
 const profile = await mkdtemp(join(tmpdir(), 'academic-homepage-'));
 const out = resolve(process.argv[3] || 'site-preview');
 const entry = resolve(process.argv[2] || '_site/index.html');
+const siteRoot = dirname(entry);
+const mime = {'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.jpg':'image/jpeg','.svg':'image/svg+xml'};
+const server = createServer(async (req,res)=>{
+  try {
+    const path=new URL(req.url,'http://localhost').pathname;
+    const file=resolve(siteRoot,'.'+(path==='/'?'/index.html':path));
+    if(!(file===siteRoot || file.startsWith(siteRoot+'/'))) throw Error('unsafe path');
+    res.setHeader('Content-Type',mime[extname(file)]||'application/octet-stream');
+    res.end(await readFile(file));
+  } catch { res.statusCode=404;res.end('Not found'); }
+});
+await new Promise(r=>server.listen(0,'127.0.0.1',r));
+const origin='http://127.0.0.1:'+server.address().port;
 await mkdir(out, {recursive:true});
 const child = spawn(browser, [
   '--headless', '--no-sandbox', '--disable-gpu', '--disable-dev-shm-usage',
@@ -61,22 +75,25 @@ try {
   const results=[];
   const failures=[];
   for(const [name,width,height,theme,mobile,lang="en"] of variants){
-    const url=pathToFileURL(lang==="zh"?resolve(entry,"../zh.html"):entry).href;
+    const url=origin+(lang==="zh"?"/zh.html":"/index.html");
     await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile,screenWidth:width,screenHeight:height});
     await send('Emulation.setEmulatedMedia',{media:'screen',features:[{name:'prefers-color-scheme',value:theme}]});
+    await send('Storage.clearDataForOrigin',{origin,storageTypes:"local_storage"});
     await send('Page.navigate',{url});
     let info;
     for(let i=0;i<50;i++){
       const r=await send('Runtime.evaluate',{expression:`(() => {
-        const visible = document.querySelector('#${lang}');
-        const card = visible?.querySelector('.resource');
-        const img = visible?.querySelector('.portrait img');
-        if(document.readyState !== 'complete' || !card || !img?.complete || !img.naturalWidth) return null;
+        const visible = document.querySelector('#root');
+        const card = visible?.querySelector('.showcase-row');
+        const img = visible?.querySelector('.portrait-frame img');
+        const preview = card?.querySelector('.row-media img');
+        if(document.documentElement.lang.split('-')[0] !== '${lang}' || document.documentElement.dataset.theme !== '${theme}' || document.readyState !== 'complete' || !card || !img?.complete || !img.naturalWidth || !preview?.complete || !preview.naturalWidth) return null;
         return {width:innerWidth,height:innerHeight,scrollWidth:document.documentElement.scrollWidth,
           firstResourceTop:Math.round(card.getBoundingClientRect().top), firstResourceBottom:Math.round(card.getBoundingClientRect().bottom),
-          resourceCount:visible.querySelectorAll('.resource').length, imageLoaded:img.naturalWidth>0,
-          columns:getComputedStyle(visible.querySelector('.resource-grid')).gridTemplateColumns.split(' ').length,
-          lang:document.documentElement.lang,title:document.title,dark:matchMedia('(prefers-color-scheme: dark)').matches, background:getComputedStyle(document.body).backgroundColor};
+          resourceCount:visible.querySelectorAll('#study .showcase-row').length, imageLoaded:img.naturalWidth>0 && preview.naturalWidth>0,
+          hasEmptyProjects:!!visible.querySelector('#projects'), hasDisclosure:!!visible.querySelector('.learning-provenance'),
+          columns:getComputedStyle(card).gridTemplateColumns.split(' ').length,
+          lang:document.documentElement.lang.split('-')[0],title:document.title,dark:document.documentElement.dataset.theme==='dark', background:getComputedStyle(document.body).backgroundColor};
       })()`,returnByValue:true});
       info=r.result.value;
       if(info)break;
@@ -87,11 +104,12 @@ try {
     assert.equal(info.height,height,name+' viewport height');
     assert(info.scrollWidth<=width,name+' horizontal overflow');
     assert.equal(info.resourceCount,5,name+' resource count');
-    assert.equal(info.columns,mobile?1:2,name+' column count');
+    assert.equal(info.columns,mobile?1:2,name+' restored preview-row columns');
+    assert(!info.hasEmptyProjects && info.hasDisclosure,name+' ownership boundaries');
     assert.equal(info.dark,theme==='dark',name+' theme');
     assert.equal(info.lang,lang,name+' document language');
     console.log(name, JSON.stringify(info));
-    if(!mobile && info.firstResourceBottom>=height) failures.push(name+" first resource bottom "+info.firstResourceBottom+" exceeds "+height);
+    if(!mobile && info.firstResourceTop>=height) failures.push(name+" first resource starts below first screen");
     if(mobile && info.firstResourceTop>=height) failures.push(name+" first resource top "+info.firstResourceTop+" exceeds "+height);
     const screenshot=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false,fromSurface:true});
     const bytes=Buffer.from(screenshot.data,'base64');
@@ -105,6 +123,7 @@ try {
   if(failures.length) throw new Error(failures.join('; '));
 } finally {
   ws?.close();
+  server.close();
   child.kill();
   await new Promise(r=>setTimeout(r,300));
   await rm(profile,{recursive:true,force:true});

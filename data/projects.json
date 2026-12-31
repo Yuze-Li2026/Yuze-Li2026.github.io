@@ -50,7 +50,16 @@
       "repo": "https://github.com/Yuze-Li2026/discrete-mathematics",
       "live": "https://yuze-li2026.github.io/discrete-mathematics/",
       "summaryEn": "Proofs, logic, combinatorics and graphs.",
-      "summaryZh": "逻辑、证明、组合数学与图论。"
+      "summaryZh": "逻辑、证明、组合数学与图论。",
+      "stage": "01 · Discrete Math",
+      "symbol": "∀",
+      "shortTitle": "Discrete Math",
+      "subTitle": "Proofs & Graphs",
+      "accent": "#1b3b6f",
+      "preview": "./assets/previews/discrete-mathematics.jpg",
+      "liveLabelEn": "Reader",
+      "liveLabelZh": "在线阅读",
+      "metricShort": "MIT 6.042J"
     },
     {
       "id": "linear-algebra-map",
@@ -61,7 +70,16 @@
       "repo": "https://github.com/Yuze-Li2026/linear-algebra-map",
       "live": "https://yuze-li2026.github.io/linear-algebra-map/",
       "summaryEn": "Vector spaces, matrices and prerequisite relationships.",
-      "summaryZh": "向量空间、矩阵与概念依赖。"
+      "summaryZh": "向量空间、矩阵与概念依赖。",
+      "stage": "02 · Linear Algebra",
+      "symbol": "λ",
+      "shortTitle": "Linear Algebra",
+      "subTitle": "Concept DAG",
+      "accent": "#1b3b6f",
+      "preview": "./assets/previews/linear-algebra-map.jpg",
+      "liveLabelEn": "Workbench",
+      "liveLabelZh": "图谱与笔记",
+      "metricShort": "MIT 18.06"
     },
     {
       "id": "algorithm-atlas",
@@ -72,7 +90,16 @@
       "repo": "https://github.com/Yuze-Li2026/algorithm-atlas",
       "live": "https://yuze-li2026.github.io/algorithm-atlas/",
       "summaryEn": "Data structures, algorithm design and complexity analysis.",
-      "summaryZh": "数据结构、算法设计与复杂度分析。"
+      "summaryZh": "数据结构、算法设计与复杂度分析。",
+      "stage": "03 · Algorithms",
+      "symbol": "Ω",
+      "shortTitle": "Algorithm Atlas",
+      "subTitle": "DSA & Notes",
+      "accent": "#1b3b6f",
+      "preview": "./assets/previews/algorithm-atlas-v2.jpg",
+      "liveLabelEn": "Web App",
+      "liveLabelZh": "网页版",
+      "metricShort": "Algorithms & DS"
     },
     {
       "id": "stat-learning-numpy",
@@ -83,7 +110,16 @@
       "repo": "https://github.com/Yuze-Li2026/stat-learning-numpy",
       "live": "https://yuze-li2026.github.io/stat-learning-numpy/",
       "summaryEn": "Classical statistical learning models and NumPy implementations.",
-      "summaryZh": "经典统计学习模型与 NumPy 实现。"
+      "summaryZh": "经典统计学习模型与 NumPy 实现。",
+      "stage": "04 · Statistical ML",
+      "symbol": "Σ",
+      "shortTitle": "Stat Learning",
+      "subTitle": "Pure NumPy",
+      "accent": "#1b3b6f",
+      "preview": "./assets/previews/stat-learning-numpy.jpg",
+      "liveLabelEn": "Atlas",
+      "liveLabelZh": "在线浏览",
+      "metricShort": "Statistical ML"
     },
     {
       "id": "machine-learning-dojo",
@@ -94,7 +130,16 @@
       "repo": "https://github.com/Yuze-Li2026/machine-learning-dojo",
       "live": "https://yuze-li2026.github.io/machine-learning-dojo/",
       "summaryEn": "Implementation exercises in machine learning and language models.",
-      "summaryZh": "机器学习与语言模型的实现练习。"
+      "summaryZh": "机器学习与语言模型的实现练习。",
+      "stage": "05 · ML & LLM",
+      "symbol": "∂",
+      "shortTitle": "ML Dojo",
+      "subTitle": "ML → Micro-GPT",
+      "accent": "#1b3b6f",
+      "preview": "./assets/previews/machine-learning-dojo.jpg",
+      "liveLabelEn": "Studio",
+      "liveLabelZh": "工作台",
+      "metricShort": "ML & LLM"
     }
   ],
   "writing": [],
@@ -103,5 +148,6 @@
   "honors": [],
   "learningDisclosureEn": "AI-assisted study resources with source references and validation notes. Independent projects and research will be documented separately when completed.",
   "learningDisclosureZh": "学习资料由 AI 辅助整理，附有来源与验证说明。独立项目和科研成果将在完成后单独记录。",
-  "curriculumUrl": "https://github.com/Yuze-Li2026/Yuze-Li2026/blob/main/LEARNING_PATH.md"
+  "curriculumUrl": "https://github.com/Yuze-Li2026/Yuze-Li2026/blob/main/LEARNING_PATH.md",
+  "contacts": {}
 }
