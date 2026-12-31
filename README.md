@@ -2,22 +2,22 @@
 
 Public homepage: [yuze-li2026.github.io](https://yuze-li2026.github.io/)
 
-The site is bilingual, static and does not require JavaScript, external fonts or analytics. The default language is English; `zh.html` is the Chinese page, with language-specific metadata. The legacy `#zh` link still works. The public learning resources are explicitly AI-assisted and separate from personal projects or original research.
+The site restores the original bilingual dossier and screenshot-based learning collection. Its static HTML shells use the original JavaScript renderer, theme controls and typography. It has no analytics. The default language is English; `zh.html` is the Chinese page, with language-specific metadata. The legacy `#zh` link still works. The public learning resources are explicitly AI-assisted and separate from personal projects or original research.
 
 ## Maintenance
 
-Edit `data/projects.json`, then regenerate and validate the static entry point:
+Edit the public `data/projects.json`, then regenerate and validate the entry pages:
 
 ```bash
 python scripts/validate.py
 python scripts/validate.py --check
 python scripts/test_site.py
 # If an installed Chromium-compatible browser is available:
-python scripts/test_site.py --browser
+node scripts/capture_site.mjs _site/index.html site-preview # after staging the Pages bundle
 python -m http.server 8000
 ```
 
-Open `http://localhost:8000/` in a browser to review the layout. The generator produces `index.html`, `zh.html`, `llms.txt` and `sitemap.xml`; do not edit generated files independently. GitHub Pages deploys only the rendered site and required assets; the historical manifest and unused assets remain in the repository, not in the deployment bundle.
+Open `http://localhost:8000/` in a browser to review the layout. The generator produces `index.html`, `zh.html`, `llms.txt` and `sitemap.xml`; do not edit generated files independently. GitHub Pages deploys only the rendered site and required assets; only the public learning manifest, avatar and five learning-preview images are staged; no certificates or private contacts are deployed.
 
 ## Publication policy
 
