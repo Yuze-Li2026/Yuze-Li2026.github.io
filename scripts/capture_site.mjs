@@ -59,6 +59,7 @@ try {
     ['mobile-zh-light',390,844,'light',true,'zh'],
   ];
   const results=[];
+  const failures=[];
   for(const [name,width,height,theme,mobile,lang="en"] of variants){
     const url=pathToFileURL(lang==="zh"?resolve(entry,"../zh.html"):entry).href;
     await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile,screenWidth:width,screenHeight:height});
@@ -89,8 +90,9 @@ try {
     assert.equal(info.columns,mobile?1:2,name+' column count');
     assert.equal(info.dark,theme==='dark',name+' theme');
     assert.equal(info.lang,lang,name+' document language');
-    if(!mobile) assert(info.firstResourceBottom<height,name+' first resource needs to be visible');
-    if(mobile) assert(info.firstResourceTop<height,name+' first resource needs to start on first screen');
+    console.log(name, JSON.stringify(info));
+    if(!mobile && info.firstResourceBottom>=height) failures.push(name+" first resource bottom "+info.firstResourceBottom+" exceeds "+height);
+    if(mobile && info.firstResourceTop>=height) failures.push(name+" first resource top "+info.firstResourceTop+" exceeds "+height);
     const screenshot=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false,fromSurface:true});
     const bytes=Buffer.from(screenshot.data,'base64');
     assert.equal(bytes.readUInt32BE(16),width,name+' PNG width');
@@ -100,6 +102,7 @@ try {
   }
   await writeFile(join(out,'measurements.json'),JSON.stringify(results,null,2)+'\n');
   console.log('Verified staged homepage screenshots:',JSON.stringify(results));
+  if(failures.length) throw new Error(failures.join('; '));
 } finally {
   ws?.close();
   child.kill();
