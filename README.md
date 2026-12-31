@@ -2,7 +2,7 @@
 
 Public homepage: [yuze-li2026.github.io](https://yuze-li2026.github.io/)
 
-The site is bilingual, static and does not require JavaScript, external fonts or analytics. The default language is English; `#zh` switches to Chinese. The public learning resources are explicitly AI-assisted and separate from personal projects or original research.
+The site is bilingual, static and does not require JavaScript, external fonts or analytics. The default language is English; `zh.html` is the Chinese page, with language-specific metadata. The legacy `#zh` link still works. The public learning resources are explicitly AI-assisted and separate from personal projects or original research.
 
 ## Maintenance
 
@@ -17,13 +17,13 @@ python scripts/test_site.py --browser
 python -m http.server 8000
 ```
 
-Open `http://localhost:8000/` in a browser to review the layout. The generator produces `index.html`, `llms.txt` and `sitemap.xml`; do not edit generated files independently. GitHub Pages deploys only the rendered site and required assets; the historical manifest and unused assets remain in the repository, not in the deployment bundle.
+Open `http://localhost:8000/` in a browser to review the layout. The generator produces `index.html`, `zh.html`, `llms.txt` and `sitemap.xml`; do not edit generated files independently. GitHub Pages deploys only the rendered site and required assets; the historical manifest and unused assets remain in the repository, not in the deployment bundle.
 
 ## Publication policy
 
 - **Learning resources:** cite primary references in the repositories, disclose AI assistance, and describe actual content rather than personal mastery.
 - **Personal projects:** add only verifiable work; require a description of the owner's contribution in both languages and a public results/evidence URL. Empty sections are omitted rather than promoted as placeholders.
-- **Research and honors:** add only after confirming the underlying record, dates, role and permission to publish. Unconfirmed prior honor records are preserved in the manifest with `publish: false`.
+- **Research and honors:** add only after confirming the underlying record, dates, role and permission to publish. Unconfirmed honor records and unnecessary certificate scans are not included in the current public tree or deployment. Git history is not rewritten.
 - **Contact:** surface only an already-public, owner-approved contact method. Do not add private identifiers or certificate scans to the deployment.
 
 `scripts/manage.py` provides optional CLI helpers; `scripts/manage.py add-project --help` lists the required evidence and contribution fields.
