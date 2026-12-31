@@ -12,7 +12,7 @@
     "degreeEn": "Undergraduate in Software Engineering",
     "degreeZh": "软件工程（本科）",
     "bioEn": [
-      "I am building foundations in mathematics, algorithms and software systems, with an interest in how machine learning models become reliable, efficient implementations."
+      "I am studying mathematics, algorithms and software systems, with a focus on reliable and efficient machine learning implementations."
     ],
     "bioZh": [
       "我正在学习机器学习系统所需的数学、算法与软件系统基础，关注如何将理论转化为可验证、可复现的实现。"
@@ -101,7 +101,7 @@
   "publications": [],
   "experience": [],
   "honors": [],
-  "learningDisclosureEn": "AI-assisted educational resources, not independently completed projects or original research. Each repository documents its sources, verification status and limitations.",
-  "learningDisclosureZh": "这些仓库是 AI 辅助建设的学习资料，而非独立作品或原创科研成果；具体来源、验证状态及局限见各仓库。",
+  "learningDisclosureEn": "AI-assisted study resources with source references and validation notes. Independent projects and research will be documented separately when completed.",
+  "learningDisclosureZh": "学习资料由 AI 辅助整理，附有来源与验证说明。独立项目和科研成果将在完成后单独记录。",
   "curriculumUrl": "https://github.com/Yuze-Li2026/Yuze-Li2026/blob/main/LEARNING_PATH.md"
 }
