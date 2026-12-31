@@ -1,6 +1,6 @@
 # Yuze Li (李煜泽)
 
-> I am building foundations in mathematics, algorithms and software systems, with an interest in how machine learning models become reliable, efficient implementations.
+> I am studying mathematics, algorithms and software systems, with a focus on reliable and efficient machine learning implementations.
 
 - Affiliation: School of Software, Nanchang University (Undergraduate in Software Engineering)
 - Website: https://yuze-li2026.github.io/
@@ -8,7 +8,7 @@
 
 ## Open learning resources
 
-AI-assisted educational resources, not independently completed projects or original research. Each repository documents its sources, verification status and limitations.
+AI-assisted study resources with source references and validation notes. Independent projects and research will be documented separately when completed.
 
 Learning path: https://github.com/Yuze-Li2026/Yuze-Li2026/blob/main/LEARNING_PATH.md
 - Discrete Mathematics: https://yuze-li2026.github.io/discrete-mathematics/ | https://github.com/Yuze-Li2026/discrete-mathematics — Proofs, logic, combinatorics and graphs.
