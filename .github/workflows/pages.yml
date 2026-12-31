@@ -29,8 +29,17 @@ jobs:
       - name: Stage static site bundle
         run: |
           mkdir -p _site/assets
-          cp index.html styles.css favicon.svg llms.txt sitemap.xml robots.txt .nojekyll _site/
+          cp index.html zh.html styles.css favicon.svg llms.txt sitemap.xml robots.txt .nojekyll _site/
           cp assets/avatar.jpg _site/assets/
+      - if: github.event_name == 'pull_request'
+        name: Render desktop and mobile visual review screenshots
+        run: node scripts/capture_site.mjs _site/index.html site-preview
+      - if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: homepage-visual-review
+          path: site-preview/
+          retention-days: 7
       - if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v5
         with:
