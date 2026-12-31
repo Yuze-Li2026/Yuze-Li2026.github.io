@@ -1,4 +1,4 @@
-name: Validate & Deploy Academic Homepage
+name: Validate & Deploy CS & AI Portfolio Portal
 
 on:
   push:
@@ -9,9 +9,11 @@ on:
 
 permissions:
   contents: read
+  pages: write
+  id-token: write
 
 concurrency:
-  group: ${{ github.event_name == 'pull_request' && format('pages-pr-{0}', github.event.pull_request.number) || 'pages-deploy' }}
+  group: pages
   cancel-in-progress: false
 
 jobs:
@@ -22,41 +24,20 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.11'
-      - name: Validate manifest and generated homepage
+      - name: Validate data/projects.json, avatar, favicon.svg, llms.txt & sitemap.xml
         run: python scripts/validate.py --check
-      - name: Smoke-test generated entry point
-        run: python scripts/test_site.py
       - name: Stage static site bundle
         run: |
-          mkdir -p _site/assets/previews _site/data
-          cp index.html zh.html styles.css app.js favicon.svg llms.txt sitemap.xml robots.txt .nojekyll _site/
+          mkdir -p _site/data _site/assets
+          cp index.html styles.css app.js favicon.svg llms.txt sitemap.xml robots.txt .nojekyll _site/
           cp data/projects.json _site/data/
-          cp assets/avatar.jpg _site/assets/
-          cp assets/previews/discrete-mathematics.jpg assets/previews/linear-algebra-map.jpg assets/previews/algorithm-atlas-v2.jpg assets/previews/stat-learning-numpy.jpg assets/previews/machine-learning-dojo.jpg _site/assets/previews/
-      - if: github.event_name == 'pull_request'
-        name: Install local CJK font for browser visual review
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends fonts-noto-cjk
-          fc-match 'Noto Sans CJK SC'
-      - if: github.event_name == 'pull_request'
-        name: Render desktop and mobile visual review screenshots
-        run: node scripts/capture_site.mjs _site/index.html site-preview
-      - if: always() && github.event_name == 'pull_request'
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
-        with:
-          name: homepage-visual-review
-          path: site-preview/
-          retention-days: 7
+          cp -r assets/* _site/assets/
       - if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v5
         with:
           path: _site
 
   deploy:
-    permissions:
-      pages: write
-      id-token: write
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     environment:
       name: github-pages

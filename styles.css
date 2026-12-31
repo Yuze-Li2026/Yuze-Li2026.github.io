@@ -771,8 +771,3 @@ a:hover { color: var(--accent-hover); }
   .page { max-width: 100%; padding: 0; }
   .ledger-card, .showcase-row, .contact-plate { box-shadow: none; }
 }
-
-/* Compact text-only additions to the original dossier and learning collection. */
-.profile-summary { margin: 0; padding: 0 24px 15px; color: var(--ink-2); font-size: 13.2px; line-height: 1.5; }
-.learning-provenance { color: var(--ink-3); font-size: 12.5px; line-height: 1.55; margin: 12px 0 0; }
-@media (max-width: 640px) { .profile-summary { padding: 0 18px 14px; } }

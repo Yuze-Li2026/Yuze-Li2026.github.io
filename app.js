@@ -66,8 +66,8 @@ const T = {
 };
 
 let data = null;
-let lang = location.pathname.endsWith('/zh.html') || location.hash === '#zh' ? 'zh' : 'en';
-let theme = safeGet(STORAGE_THEME, matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+let lang = safeGet(STORAGE_LANG, 'en');
+let theme = safeGet(STORAGE_THEME, 'light');
 
 const t = (k) => (T[lang] || T.en)[k] || k;
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -82,7 +82,7 @@ function applyLangChrome() {
   document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
   document.getElementById('lang-btn').textContent = lang === 'en' ? '中文' : 'EN';
   document.getElementById('brand-name').textContent = lang === 'en' ? data.profile.name : data.profile.nameZh;
-  document.title = lang === 'en' ? `${data.profile.name} | Software Engineering` : `${data.profile.nameZh} | 软件工程`;
+  document.title = lang === 'en' ? data.profile.name : `${data.profile.nameZh} · ${data.profile.name}`;
   document.getElementById('footer-copy').textContent = lang === 'en' ? `© 2026 ${data.profile.name}` : `© 2026 ${data.profile.nameZh}`;
 }
 
@@ -94,9 +94,9 @@ function renderNav() {
   if (data.publications?.length) links.push(['#publications', t('navPubs')]);
   if (data.experience?.length) links.push(['#experience', t('navExp')]);
   if (data.studyBase?.length) links.push(['#study', t('navStudy')]);
-  if (data.projects?.length) links.push(['#projects', t('navProjects')]);
+  links.push(['#projects', t('navProjects')]);
   if (data.writing?.length) links.push(['#writing', t('navWriting')]);
-  // GitHub is already linked in the identity card; no private contact section.
+  links.push(['#contact', t('navContact')]);
 
   document.getElementById('nav-links').innerHTML = links
     .map(([href, label]) => `<a href="${href}">${esc(label)}</a>`)
@@ -140,12 +140,11 @@ function renderShowcaseSection(id, heading, items, emptyText = '') {
   return `<section id="${id}" class="section">
     <div class="section-head">
       <h2>${esc(heading)}</h2>
-      ${id === 'study' && data.curriculumUrl ? `<a class="card-btn" href="${esc(data.curriculumUrl)}" target="_blank" rel="noopener">${lang === 'en' ? 'Learning path' : '学习路线'} ↗</a>` : items && items.length ? `<span class="section-count">${items.length}</span>` : ''}
+      ${items && items.length ? `<span class="section-count">${items.length}</span>` : ''}
     </div>
     ${items && items.length
       ? `<div class="showcase-list">${items.map((item, idx) => renderShowcaseRow(item, idx)).join('')}</div>`
       : `<div class="empty-slot">${esc(emptyText)}</div>`}
-    ${id === 'study' ? `<p class="learning-provenance">${esc(lang === 'en' ? data.learningDisclosureEn : data.learningDisclosureZh)}</p>` : ''}
   </section>`;
 }
 
@@ -217,9 +216,8 @@ function render() {
           </div>
         ` : ''}
       </div>
-      <p class="profile-summary">${esc(bio.join(" "))}</p>
 
-      ${(data.honors || []).filter(h => h.publish === true).map((h, i) => {
+      ${(data.honors || []).map((h, i) => {
         const title = lang === 'en' ? h.titleEn : h.titleZh;
         const detail = lang === 'en' ? h.detailEn : h.detailZh;
         return `<div class="dossier-row dossier-award" id="${i === 0 ? 'awards' : ''}">
@@ -248,10 +246,27 @@ function render() {
     ${renderSimpleListSection('publications', t('secPubs'), data.publications)}
     ${renderSimpleListSection('experience', t('secExp'), data.experience)}
     ${renderShowcaseSection('study', t('secStudy'), data.studyBase)}
-    ${renderShowcaseSection('projects', t('secProjects'), data.projects)}
+    ${renderShowcaseSection('projects', t('secProjects'), data.projects, t('emptyProjects'))}
     ${renderSimpleListSection('writing', t('secWriting'), data.writing)}
 
-
+    <section id="contact" class="section">
+      <div class="section-head">
+        <h2>${t('secContact')}</h2>
+      </div>
+      <div class="contact-plate">
+        ${contactRows.map(([rowId, label, val, href]) => `
+          <div class="contact-cell"${rowId ? ` data-row="${rowId}"` : ''}>
+            <span class="contact-label">${esc(label)}</span>
+            <div class="contact-value-row">
+              ${href && href.startsWith('http')
+                ? `<a class="contact-val" href="${esc(href)}" target="_blank" rel="noopener">${esc(val)} ↗</a>`
+                : `<a class="contact-val" href="${esc(href)}" data-copy-self="${esc(val)}">${esc(val)}</a>`}
+              ${href && href.startsWith('mailto:') ? `<button type="button" class="copy-pill" data-copy="${esc(val)}">${t('copy')}</button>` : ''}
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </section>
   `;
 
   document.querySelectorAll('[data-copy-self]').forEach((a) => {
@@ -289,8 +304,7 @@ function render() {
 
 async function init() {
   applyTheme();
-  const res = await fetch('./data/projects.json?v=23');
-  if (!res.ok) throw new Error('Learning manifest unavailable');
+  const res = await fetch('./data/projects.json?v=12');
   data = await res.json();
   render();
 
@@ -304,7 +318,8 @@ async function init() {
     applyTheme();
   });
   document.getElementById('lang-btn').addEventListener('click', () => {
-    location.assign(lang === 'en' ? './zh.html' : './index.html');
+    lang = lang === 'en' ? 'zh' : 'en';
+    render();
   });
 }
 
