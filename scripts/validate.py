@@ -49,8 +49,9 @@ def generate_llms(data: dict) -> str:
 def generate_sitemap(data: dict) -> str:
     # Learning repositories maintain their own pages; this sitemap covers this homepage.
     root = ET.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
-    url = ET.SubElement(root, "url")
-    ET.SubElement(url, "loc").text = data["profile"]["portalUrl"]
+    for page in (data["profile"]["portalUrl"], data["profile"]["portalUrl"] + "zh.html"):
+        url = ET.SubElement(root, "url")
+        ET.SubElement(url, "loc").text = page
     ET.indent(root, space="  ")
     return '<?xml version="1.0" encoding="UTF-8"?>\n' + ET.tostring(root, encoding="unicode") + "\n"
 
@@ -113,7 +114,7 @@ def main() -> int:
     args = parser.parse_args()
     data = json.loads((ROOT / "data" / "projects.json").read_text(encoding="utf-8"))
     validate_manifest(data)
-    expected = {"index.html": render_page(data), "llms.txt": generate_llms(data), "sitemap.xml": generate_sitemap(data)}
+    expected = {"index.html": render_page(data), "zh.html": render_page(data, zh=True), "llms.txt": generate_llms(data), "sitemap.xml": generate_sitemap(data)}
     for filename, content in expected.items():
         path = ROOT / filename
         if args.check:
