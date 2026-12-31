@@ -3,7 +3,7 @@
 
 Examples:
   python scripts/manage.py list
-  python scripts/manage.py add-project --id my-tool --title-en "My Tool" --title-zh "我的工具" --summary-en "..." --summary-zh "..." --repo "https://github.com/Yuze-Li2026/my-tool" --live "https://..."
+  python scripts/manage.py add-project --id my-tool --title-en "My Tool" --title-zh "我的工具" --summary-en "..." --summary-zh "..." --repo "https://github.com/Yuze-Li2026/my-tool" --evidence "https://..." --contribution-en "..." --contribution-zh "..."
   python scripts/manage.py add-study --id csapp-notes --title-en "CSAPP Notes" --title-zh "CSAPP 笔记" --summary-en "..." --summary-zh "..." --repo "https://..."
   python scripts/manage.py add-writing --date "2027.01" --title-en "Notes on Matrix Calculus" --url "https://..."
   python scripts/manage.py add-honor --date "2027.05" --title-en "National Scholarship" --title-zh "国家奖学金"
@@ -17,12 +17,14 @@ import json
 import subprocess
 import sys
 from pathlib import Path
+from validate import validate_manifest
 
 ROOT = Path(__file__).resolve().parent.parent
 MANIFEST = ROOT / "data" / "projects.json"
 
 
 def save_and_validate(data: dict) -> None:
+    validate_manifest(data)
     MANIFEST.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     subprocess.run([sys.executable, str(ROOT / "scripts" / "validate.py")], check=True)
 
@@ -40,6 +42,8 @@ def append_cv(section: str, args: argparse.Namespace) -> None:
         item["url"] = args.url
     if getattr(args, "certificate", ""):
         item["certificate"] = args.certificate
+    if section == "honors":
+        item["publish"] = args.publish
     data.setdefault(section, []).insert(0, item)
     save_and_validate(data)
     print(f"[manage] Added entry to '{section}' and re-synced llms.txt & sitemap.xml")
@@ -69,6 +73,8 @@ def append_entry(section: str, args: argparse.Namespace) -> None:
     }
     if getattr(args, "preview", ""):
         item["preview"] = args.preview
+    if section == "projects":
+        item.update(evidence=args.evidence, contributionEn=args.contribution_en, contributionZh=args.contribution_zh)
     items.append(item)
     save_and_validate(data)
     print(f"[manage] Added '{args.id}' to '{section}' and re-synced llms.txt & sitemap.xml")
@@ -107,6 +113,10 @@ def main() -> int:
         p.add_argument("--metric", default="")
         p.add_argument("--accent", default="#1b3b6f")
         p.add_argument("--preview", default="")
+        if section == "projects":
+            p.add_argument("--evidence", required=True, help="Public reproducible results or report")
+            p.add_argument("--contribution-en", required=True)
+            p.add_argument("--contribution-zh", required=True)
         p.set_defaults(handler=lambda a, s=section: append_entry(s, a))
 
     for cmd, section in (
@@ -124,6 +134,7 @@ def main() -> int:
         p.add_argument("--url", default="")
         if section == "honors":
             p.add_argument("--certificate", default="")
+            p.add_argument("--publish", action="store_true", help="Publish only after confirming the factual record")
         p.set_defaults(handler=lambda a, s=section: append_cv(s, a))
 
     args = parser.parse_args()
