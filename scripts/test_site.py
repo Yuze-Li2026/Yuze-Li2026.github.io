@@ -37,8 +37,8 @@ def static_check(html):
     parser.feed(html)
     assert {"en", "zh"} <= parser.ids and {"en", "zh"} <= parser.languages
     assert parser.scripts == ["application/ld+json"], "Homepage must not require client scripts"
-    assert "AI-assisted educational resources" in html
-    assert "AI 辅助建设的学习资料" in html
+    assert "AI-assisted study resources" in html
+    assert "学习资料由 AI 辅助整理" in html
     assert "Coming soon" not in html and "暂无，持续积累中" not in html
     for href in parser.links:
         if href.startswith("#"):
