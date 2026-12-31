@@ -87,13 +87,13 @@ try {
         const card = visible?.querySelector('.showcase-row');
         const img = visible?.querySelector('.portrait-frame img');
         const preview = card?.querySelector('.row-media img');
-        if(document.documentElement.lang !== '${lang}' || document.documentElement.dataset.theme !== '${theme}' || document.readyState !== 'complete' || !card || !img?.complete || !img.naturalWidth || !preview?.complete || !preview.naturalWidth) return null;
+        if(document.documentElement.lang.split('-')[0] !== '${lang}' || document.documentElement.dataset.theme !== '${theme}' || document.readyState !== 'complete' || !card || !img?.complete || !img.naturalWidth || !preview?.complete || !preview.naturalWidth) return null;
         return {width:innerWidth,height:innerHeight,scrollWidth:document.documentElement.scrollWidth,
           firstResourceTop:Math.round(card.getBoundingClientRect().top), firstResourceBottom:Math.round(card.getBoundingClientRect().bottom),
           resourceCount:visible.querySelectorAll('#study .showcase-row').length, imageLoaded:img.naturalWidth>0 && preview.naturalWidth>0,
           hasEmptyProjects:!!visible.querySelector('#projects'), hasDisclosure:!!visible.querySelector('.learning-provenance'),
           columns:getComputedStyle(card).gridTemplateColumns.split(' ').length,
-          lang:document.documentElement.lang,title:document.title,dark:document.documentElement.dataset.theme==='dark', background:getComputedStyle(document.body).backgroundColor};
+          lang:document.documentElement.lang.split('-')[0],title:document.title,dark:document.documentElement.dataset.theme==='dark', background:getComputedStyle(document.body).backgroundColor};
       })()`,returnByValue:true});
       info=r.result.value;
       if(info)break;
