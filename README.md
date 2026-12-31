@@ -1,10 +1,29 @@
-# Yuze-Li2026.github.io
+# Academic homepage
 
-Personal homepage of Yuze Li: **https://yuze-li2026.github.io/**
+Public homepage: [yuze-li2026.github.io](https://yuze-li2026.github.io/)
 
-All profile fields, education, projects, study notes, writing, publications, experience, and awards live in `data/projects.json`.
+The site is bilingual, static and does not require JavaScript, external fonts or analytics. The default language is English; `#zh` switches to Chinese. The public learning resources are explicitly AI-assisted and separate from personal projects or original research.
+
+## Maintenance
+
+Edit `data/projects.json`, then regenerate and validate the static entry point:
 
 ```bash
 python scripts/validate.py
-python scripts/manage.py add-honor --date "2027.05" --title-en "..." --title-zh "..."
+python scripts/validate.py --check
+python scripts/test_site.py
+# If an installed Chromium-compatible browser is available:
+python scripts/test_site.py --browser
+python -m http.server 8000
 ```
+
+Open `http://localhost:8000/` in a browser to review the layout. The generator produces `index.html`, `llms.txt` and `sitemap.xml`; do not edit generated files independently. GitHub Pages deploys only the rendered site and required assets; the historical manifest and unused assets remain in the repository, not in the deployment bundle.
+
+## Publication policy
+
+- **Learning resources:** cite primary references in the repositories, disclose AI assistance, and describe actual content rather than personal mastery.
+- **Personal projects:** add only verifiable work; require a description of the owner's contribution in both languages and a public results/evidence URL. Empty sections are omitted rather than promoted as placeholders.
+- **Research and honors:** add only after confirming the underlying record, dates, role and permission to publish. Unconfirmed prior honor records are preserved in the manifest with `publish: false`.
+- **Contact:** surface only an already-public, owner-approved contact method. Do not add private identifiers or certificate scans to the deployment.
+
+`scripts/manage.py` provides optional CLI helpers; `scripts/manage.py add-project --help` lists the required evidence and contribution fields.
