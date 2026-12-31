@@ -43,11 +43,19 @@ def static_check(html):
     for href in parser.links:
         if href.startswith("#"):
             assert href[1:] in parser.ids, f"Broken anchor: {href}"
+        elif href in {"./index.html", "./zh.html"}:
+            assert (ROOT / href).is_file(), f"Missing language page: {href}"
         else:
-            assert urlsplit(href).scheme in {"https", "mailto"}, f"Unsafe navigation: {href}"
+            assert urlsplit(href).scheme == "https", f"Unsafe navigation: {href}"
     for name in ("discrete-mathematics", "linear-algebra-map", "algorithm-atlas", "stat-learning-numpy", "machine-learning-dojo"):
         assert f"https://github.com/Yuze-Li2026/{name}" in parser.links
-    print("[OK] Semantic entry point, bilingual language anchors, disclosure, learning links, no executable script")
+    zh_html = (ROOT / "zh.html").read_text(encoding="utf-8")
+    zh_page = SiteParser()
+    zh_page.feed(zh_html)
+    assert '<html lang="zh">' in zh_html and "<title>李煜泽 | 软件工程</title>" in zh_html
+    assert "zh" in zh_page.ids and "./index.html" in zh_page.links and "en" not in zh_page.ids
+    assert "./zh.html" in parser.links
+    print("[OK] Semantic entry point, standalone Chinese page, legacy language anchor, disclosure and learning links")
 
 
 BROWSER_TEST = """<script>
