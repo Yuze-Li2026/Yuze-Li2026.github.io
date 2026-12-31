@@ -9,27 +9,24 @@
     "portalUrl": "https://yuze-li2026.github.io/",
     "affiliationEn": "School of Software, Nanchang University",
     "affiliationZh": "南昌大学 · 软件学院",
-    "degreeEn": "B.Eng. in Software Engineering",
+    "degreeEn": "Undergraduate in Software Engineering",
     "degreeZh": "软件工程（本科）",
     "bioEn": [
-      "Mathematics, algorithms and code."
+      "I am an undergraduate student interested in machine learning systems, algorithms and mathematical foundations of computing."
     ],
     "bioZh": [
-      "数学、算法与代码。"
+      "我是一名软件工程本科生，关注机器学习系统、算法与计算机科学的数学基础。"
     ],
-    "contacts": {
-      "emailPrimary": "frederigjwilkinsegv104@gmail.com",
-      "emailSecondary": "2156219087@qq.com"
-    }
+    "contacts": {}
   },
   "education": [
     {
       "schoolEn": "Nanchang University",
       "schoolZh": "南昌大学",
-      "detailEn": "B.Eng. in Software Engineering, School of Software",
+      "detailEn": "Software Engineering, School of Software",
       "detailZh": "软件学院 · 软件工程（本科）",
-      "periodEn": "Undergraduate",
-      "periodZh": "本科在读"
+      "periodEn": "2025 cohort · Undergraduate",
+      "periodZh": "2025 级 · 本科在读"
     }
   ],
   "projects": [],
@@ -37,102 +34,57 @@
     {
       "id": "discrete-mathematics",
       "order": 1,
-      "stage": "01 · Discrete Math",
       "category": "math",
-      "symbol": "∀",
-      "shortTitle": "Discrete Math",
-      "subTitle": "Proofs & Graphs",
-      "metricShort": "25 Lectures · 77 Ex.",
-      "accent": "#1b3b6f",
       "titleEn": "Discrete Mathematics",
       "titleZh": "离散数学",
       "repo": "https://github.com/Yuze-Li2026/discrete-mathematics",
       "live": "https://yuze-li2026.github.io/discrete-mathematics/",
-      "preview": "./assets/previews/discrete-mathematics.jpg",
-      "liveLabelEn": "Reader",
-      "liveLabelZh": "在线阅读",
-      "summaryEn": "25 study lectures, 77 exercises, theorem cheatsheet, and Python verifiers.",
-      "summaryZh": "25 讲自学笔记、77 道习题、定理速查表与 Python 校验。"
+      "summaryEn": "Proofs, logic, combinatorics and graphs.",
+      "summaryZh": "逻辑、证明、组合数学与图论。"
     },
     {
       "id": "linear-algebra-map",
       "order": 2,
-      "stage": "02 · Linear Algebra",
       "category": "math",
-      "symbol": "λ",
-      "shortTitle": "Linear Algebra",
-      "subTitle": "Concept DAG",
-      "metricShort": "30 Concepts · 66 Edges",
-      "accent": "#1b3b6f",
       "titleEn": "Linear Algebra",
       "titleZh": "线性代数",
       "repo": "https://github.com/Yuze-Li2026/linear-algebra-map",
       "live": "https://yuze-li2026.github.io/linear-algebra-map/",
-      "preview": "./assets/previews/linear-algebra-map.jpg",
-      "liveLabelEn": "Workbench",
-      "liveLabelZh": "图谱与笔记",
-      "summaryEn": "30 concept notes, 66-edge prerequisite DAG, and 35 lecture indices.",
-      "summaryZh": "30 篇概念笔记、66 条依赖图谱与 35 讲课程索引。"
+      "summaryEn": "Vector spaces, matrices and prerequisite relationships.",
+      "summaryZh": "向量空间、矩阵与概念依赖。"
     },
     {
       "id": "algorithm-atlas",
       "order": 3,
-      "stage": "03 · Algorithms",
       "category": "algorithms",
-      "symbol": "Ω",
-      "shortTitle": "Algorithm Atlas",
-      "subTitle": "DSA & Notes",
-      "metricShort": "12 Branches · 135 Topics",
-      "accent": "#1b3b6f",
       "titleEn": "Algorithm Atlas",
       "titleZh": "算法知识图谱",
       "repo": "https://github.com/Yuze-Li2026/algorithm-atlas",
       "live": "https://yuze-li2026.github.io/algorithm-atlas/",
-      "preview": "./assets/previews/algorithm-atlas-v2.jpg",
-      "liveLabelEn": "Web App",
-      "liveLabelZh": "网页版",
-      "summaryEn": "12 branches and 135 DSA topics with offline Markdown notes and spaced repetition.",
-      "summaryZh": "12 分支、135 个算法知识点、离线笔记与间隔复习。"
+      "summaryEn": "Data structures, algorithm design and complexity analysis.",
+      "summaryZh": "数据结构、算法设计与复杂度分析。"
     },
     {
       "id": "stat-learning-numpy",
       "order": 4,
-      "stage": "04 · Statistical ML",
       "category": "ml",
-      "symbol": "Σ",
-      "shortTitle": "Stat Learning",
-      "subTitle": "Pure NumPy",
-      "metricShort": "19 Models · 59 Plots",
-      "accent": "#1b3b6f",
       "titleEn": "Statistical Learning (NumPy)",
       "titleZh": "统计学习方法（NumPy）",
       "repo": "https://github.com/Yuze-Li2026/stat-learning-numpy",
       "live": "https://yuze-li2026.github.io/stat-learning-numpy/",
-      "preview": "./assets/previews/stat-learning-numpy.jpg",
-      "liveLabelEn": "Atlas",
-      "liveLabelZh": "在线浏览",
-      "summaryEn": "19 from-scratch NumPy models, derivations, 59 plots, and unit tests.",
-      "summaryZh": "19 个纯 NumPy 经典模型复现、推导笔记、59 张图与测试。"
+      "summaryEn": "Classical statistical learning models and NumPy implementations.",
+      "summaryZh": "经典统计学习模型与 NumPy 实现。"
     },
     {
       "id": "machine-learning-dojo",
       "order": 5,
-      "stage": "05 · ML & LLM",
       "category": "ml",
-      "symbol": "∂",
-      "shortTitle": "ML Dojo",
-      "subTitle": "ML → Micro-GPT",
-      "metricShort": "15 Units · Pyodide",
-      "accent": "#1b3b6f",
       "titleEn": "Machine Learning Dojo",
       "titleZh": "Machine Learning Dojo",
       "repo": "https://github.com/Yuze-Li2026/machine-learning-dojo",
       "live": "https://yuze-li2026.github.io/machine-learning-dojo/",
-      "preview": "./assets/previews/machine-learning-dojo.jpg",
-      "liveLabelEn": "Studio",
-      "liveLabelZh": "工作台",
-      "summaryEn": "15 pure-NumPy units from linear regression to Micro-GPT in a Pyodide studio.",
-      "summaryZh": "15 个纯 NumPy 递进单元（线性回归至 Micro-GPT），支持浏览器运行。"
+      "summaryEn": "Implementation exercises in machine learning and language models.",
+      "summaryZh": "机器学习与语言模型的实现练习。"
     }
   ],
   "writing": [],
@@ -145,7 +97,11 @@
       "titleZh": "中国教育技术协会（CAET）“AI+教育”创新应用技能大赛 · 优秀奖",
       "detailEn": "Team Lead · AI Infra Lab (Collegiate AI Innovation Track)",
       "detailZh": "团队负责人 · 作品《AI Infra Lab》（大学生 AI 创新创业组 AI Agent 赛道）",
-      "certificate": "./assets/cert-caet-2026.jpg"
+      "certificate": "./assets/cert-caet-2026.jpg",
+      "publish": false
     }
-  ]
+  ],
+  "learningDisclosureEn": "These are AI-assisted educational resources, not a portfolio of independently completed projects or original research. AI tools assist with preparation, organization, code and review. Consult each repository for its primary references, validation status and limitations.",
+  "learningDisclosureZh": "这些仓库是 AI 辅助建设的学习资料，不代表独立完成的作品或原创科研成果。AI 工具参与资料整理、代码与审查；具体依据、验证状态及局限请参阅各仓库。",
+  "curriculumUrl": "https://github.com/Yuze-Li2026/Yuze-Li2026/blob/main/LEARNING_PATH.md"
 }
