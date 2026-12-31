@@ -25,12 +25,14 @@ jobs:
       - name: Validate manifest and generated homepage
         run: python scripts/validate.py --check
       - name: Smoke-test generated entry point
-        run: python scripts/test_site.py --browser
+        run: python scripts/test_site.py
       - name: Stage static site bundle
         run: |
-          mkdir -p _site/assets
-          cp index.html zh.html styles.css favicon.svg llms.txt sitemap.xml robots.txt .nojekyll _site/
+          mkdir -p _site/assets/previews _site/data
+          cp index.html zh.html styles.css app.js favicon.svg llms.txt sitemap.xml robots.txt .nojekyll _site/
+          cp data/projects.json _site/data/
           cp assets/avatar.jpg _site/assets/
+          cp assets/previews/discrete-mathematics.jpg assets/previews/linear-algebra-map.jpg assets/previews/algorithm-atlas-v2.jpg assets/previews/stat-learning-numpy.jpg assets/previews/machine-learning-dojo.jpg _site/assets/previews/
       - if: github.event_name == 'pull_request'
         name: Install local CJK font for browser visual review
         run: |
